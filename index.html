@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KZUAU · 个人主页</title>
+<meta name="description" content="KZUAU 的个人主页：写作、生活与记录">
+<style>
+/* ============ 基础与变量 ============ */
+:root{
+  --radius:16px;
+  --font:"MiSans","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --accent-1:#3d7eff; --accent-2:#8a5cff;
+}
+html[data-theme="light"]{
+  --bg:#ffffff; --bg-soft:#f6f7f9; --bg-soft-2:#f0f2f5;
+  --card:#ffffff; --text:#3c3c43; --text-sub:#6b7280; --text-faint:#8b93a3;
+  --primary:#5086a1; --primary-hover:#43758f; --link:#3a76a8;
+  --border:#eceef1; --border-soft:rgba(31,45,80,.08);
+  --chip-blue:rgba(58,118,168,.10); --chip-blue-t:#2f6fe0;
+  --chip-violet:rgba(138,92,255,.12); --chip-violet-t:#7a52d6;
+  --chip-pink:rgba(255,110,150,.12); --chip-pink-t:#d6587c;
+  --chip-amber:rgba(240,170,60,.14); --chip-amber-t:#b97e1e;
+  --chip-teal:rgba(37,194,160,.12); --chip-teal-t:#1f9e81;
+  --shadow:0 8px 30px rgba(31,45,80,.08);
+  --blob-1:255,217,232; --blob-2:207,228,255; --blob-3:230,217,255; --blob-4:255,233,214;
+}
+html[data-theme="dark"]{
+  --bg:#0d1017; --bg-soft:rgba(255,255,255,.05); --bg-soft-2:rgba(255,255,255,.08);
+  --card:#161b26; --text:#f2f4f8; --text-sub:#a8b0bf; --text-faint:#767f8f;
+  --primary:#4f8fb5; --primary-hover:#5fa3c9; --link:#8fb4ff;
+  --border:rgba(255,255,255,.09); --border-soft:rgba(255,255,255,.08);
+  --chip-blue:rgba(120,160,255,.16); --chip-blue-t:#8fb4ff;
+  --chip-violet:rgba(160,130,255,.18); --chip-violet-t:#b39aff;
+  --chip-pink:rgba(255,140,170,.18); --chip-pink-t:#ff9ebb;
+  --chip-amber:rgba(240,180,80,.18); --chip-amber-t:#e8b45f;
+  --chip-teal:rgba(60,210,180,.16); --chip-teal-t:#5fd8bd;
+  --shadow:0 8px 30px rgba(0,0,0,.35);
+  --blob-1:38,54,96; --blob-2:58,44,96; --blob-3:30,62,88; --blob-4:70,40,80;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--text);scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:rgba(80,134,161,.25)}
+
+/* ============ 顶栏 ============ */
+header{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-bar{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.brand-mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:38px;height:38px;border-radius:12px;border:1px solid transparent;background:transparent;
+  color:var(--text-sub);display:flex;align-items:center;justify-content:center;transition:background .2s ease,color .2s ease;
+}
+.icon-btn:hover{background:var(--bg-soft);color:var(--text)}
+.icon-btn svg{width:19px;height:19px}
+
+/* ============ 抽屉菜单 ============ */
+.drawer-mask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.drawer-mask.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;left:0;bottom:0;z-index:50;width:280px;max-width:80vw;
+  background:var(--card);border-right:1px solid var(--border);
+  transform:translateX(-100%);transition:transform .28s ease;display:flex;flex-direction:column;padding:20px 0;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-title{padding:6px 24px 16px;font-weight:700;font-size:15px;color:var(--text-faint)}
+.drawer a{display:flex;align-items:center;gap:12px;padding:12px 24px;font-size:15px;color:var(--text-sub);transition:background .15s ease,color .15s ease}
+.drawer a:hover,.drawer a.active{background:var(--bg-soft);color:var(--text)}
+.drawer a .dot{width:6px;height:6px;border-radius:50%;background:var(--text-faint)}
+
+/* ============ 搜索弹窗 ============ */
+.search-mask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.32);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 0}
+.search-mask.open{display:flex}
+.search-panel{width:100%;max-width:560px;background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.search-input{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--border)}
+.search-input svg{width:18px;height:18px;color:var(--text-faint);flex-shrink:0}
+.search-input input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font-size:16px;font-family:inherit}
+.search-results{max-height:46vh;overflow-y:auto;padding:8px}
+.search-empty{padding:24px;text-align:center;color:var(--text-faint);font-size:14px}
+.search-item{display:block;padding:12px 14px;border-radius:12px}
+.search-item:hover{background:var(--bg-soft)}
+.search-item .t{font-size:15px;font-weight:600}
+.search-item .s{font-size:12.5px;color:var(--text-faint);margin-top:3px}
+
+/* ============ 布局 ============ */
+.container{max-width:760px;margin:0 auto;padding:32px 24px 80px}
+.container.wide{max-width:920px}
+
+/* ============ 首页 ============ */
+.home{min-height:calc(100vh - 65px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;position:relative}
+.blob-layer{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.9}
+.blob.b1{width:46vmax;height:46vmax;background:radial-gradient(circle at center,rgba(var(--blob-1),.9),transparent 70%);top:-12vmax;left:-10vmax;animation:f1 22s ease-in-out infinite alternate}
+.blob.b2{width:48vmax;height:48vmax;background:radial-gradient(circle at center,rgba(var(--blob-2),.9),transparent 70%);top:-10vmax;right:-12vmax;animation:f2 26s ease-in-out infinite alternate}
+.blob.b3{width:42vmax;height:42vmax;background:radial-gradient(circle at center,rgba(var(--blob-3),.85),transparent 70%);bottom:-14vmax;left:24vmax;animation:f3 24s ease-in-out infinite alternate}
+.blob.b4{width:38vmax;height:38vmax;background:radial-gradient(circle at center,rgba(var(--blob-4),.85),transparent 70%);bottom:-10vmax;left:4vmax;animation:f1 28s ease-in-out infinite alternate-reverse}
+@keyframes f1{to{transform:translate(6vmax,4vmax) scale(1.08)}}
+@keyframes f2{to{transform:translate(-5vmax,5vmax) scale(1.06)}}
+@keyframes f3{to{transform:translate(4vmax,-5vmax) scale(1.1)}}
+.home-name{font-size:48px;font-weight:900;letter-spacing:1px;background:linear-gradient(315deg,#6f42c1 15%,#6aa1b7 65%,#6aa1b7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:18px}
+.home-head{font-size:clamp(28px,5.4vw,44px);font-weight:800;line-height:1.3;margin-bottom:18px}
+.home-desc{font-size:15.5px;color:var(--text-sub);line-height:1.9;max-width:460px;margin-bottom:36px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border-radius:20px;padding:12px 24px;border:1px solid transparent;transition:transform .22s ease,background .3s ease}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 10px 26px rgba(80,134,161,.3)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:var(--bg-soft);color:var(--text)}
+
+/* ============ 页面标题 ============ */
+.page-title{font-size:28px;font-weight:800;margin-bottom:14px}
+.page-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--text-faint);padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.page-meta .item{display:flex;align-items:center;gap:6px}
+.page-meta svg{width:14px;height:14px}
+
+/* ============ 面包屑 ============ */
+.breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--text-faint);margin-bottom:22px}
+.breadcrumb a{color:var(--link)}
+.breadcrumb .sep{opacity:.6}
+.breadcrumb .current{color:var(--text-sub)}
+
+/* ============ 文章列表 ============ */
+.post-list{display:flex;flex-direction:column}
+.post-item{padding:22px 4px;border-bottom:1px solid var(--border)}
+.post-item:last-child{border-bottom:0}
+.post-title{font-size:19px;font-weight:700;margin-bottom:10px}
+.post-title a:hover{color:var(--link)}
+.post-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text-faint)}
+.post-meta .item{display:flex;align-items:center;gap:5px}
+.post-meta svg{width:14px;height:14px}
+.post-meta .date{margin-left:auto}
+
+/* ============ 标签 chip ============ */
+.chip{display:inline-flex;align-items:center;font-size:12.5px;border-radius:8px;padding:4px 10px;cursor:pointer;transition:opacity .15s ease}
+.chip:hover{opacity:.8}
+.c-blue{background:var(--chip-blue);color:var(--chip-blue-t)}
+.c-violet{background:var(--chip-violet);color:var(--chip-violet-t)}
+.c-pink{background:var(--chip-pink);color:var(--chip-pink-t)}
+.c-amber{background:var(--chip-amber);color:var(--chip-amber-t)}
+.c-teal{background:var(--chip-teal);color:var(--chip-teal-t)}
+
+/* ============ 正文排版 ============ */
+.article{font-size:15.5px;line-height:1.9}
+.article h2{font-size:21px;font-weight:700;margin:30px 0 14px;display:flex;align-items:center;gap:8px}
+.article h2 .anchor{font-size:14px;color:var(--text-faint);font-weight:400;opacity:0;transition:opacity .15s ease}
+.article h2:hover .anchor{opacity:1}
+.article p{margin:12px 0}
+.article ul,.article ol{margin:12px 0;padding-left:22px}
+.article li{margin:7px 0}
+.article a{color:var(--link)}
+.article code{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:13.5px;background:var(--bg-soft-2);border-radius:6px;padding:2px 6px}
+.article pre{background:#1c2230;border-radius:14px;padding:18px 20px;overflow-x:auto;margin:16px 0;position:relative}
+.article pre code{background:transparent;color:#e6edf3;padding:0}
+.article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:10px 14px;text-align:left}
+.article th{background:var(--bg-soft)}
+.article blockquote{border-left:3px solid var(--primary);padding:4px 16px;color:var(--text-sub);margin:16px 0}
+
+.article-foot{margin-top:48px;padding-top:22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--text-faint)}
+.next-card{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:var(--bg-soft);border-radius:var(--radius)}
+.next-card .label{font-size:12.5px;color:var(--text-faint)}
+.next-card .title{font-weight:600;margin-top:4px}
+.next-card:hover .title{color:var(--link)}
+
+/* ============ 归档 ============ */
+.archive-year{font-size:18px;font-weight:700;margin:28px 0 12px}
+.archive-item{display:flex;align-items:baseline;gap:16px;padding:10px 4px;font-size:15px}
+.archive-item .date{font-size:13px;color:var(--text-faint);font-variant-numeric:tabular-nums}
+.archive-item a:hover{color:var(--link)}
+
+/* ============ 标签页 ============ */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:12px;padding:10px 0}
+.tag-cloud .chip{font-size:14px;padding:8px 16px;border-radius:999px}
+.tag-cloud .count{opacity:.7;font-size:12px;margin-left:4px}
+
+/* ============ 项目卡片 ============ */
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.project-card{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .22s ease,box-shadow .22s ease}
+.project-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.project-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.project-name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--link)}
+.project-name svg{width:16px;height:16px}
+.pub-tag{font-size:12px;color:var(--text-faint);border:1px solid var(--border);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.project-desc{font-size:14px;color:var(--text-sub);line-height:1.7;flex:1}
+.project-meta{display:flex;gap:18px;font-size:12.5px;color:var(--text-faint);flex-wrap:wrap}
+.lang-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+
+/* ============ 友链 ============ */
+.friend-group{margin-bottom:34px}
+.friend-group h3{text-align:center;font-size:17px;font-weight:700;margin:26px 0 18px;position:relative}
+.friend-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.friend-card{display:flex;align-items:center;gap:14px;background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;transition:transform .2s ease}
+.friend-card:hover{transform:translateY(-3px)}
+.friend-avatar{width:48px;height:48px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.friend-name{font-weight:600;font-size:15px}
+.friend-desc{font-size:13px;color:var(--text-sub);margin-top:3px}
+
+/* ============ 导航链接列表 ============ */
+.nav-list{display:flex;flex-direction:column;gap:6px}
+.nav-link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--radius);transition:background .15s ease}
+.nav-link:hover{background:var(--bg-soft)}
+.nav-link .emoji{font-size:20px;width:28px;text-align:center}
+.nav-link .n{font-weight:600;font-size:15px}
+.nav-link .d{font-size:13px;color:var(--text-sub);margin-top:2px}
+.nav-link .ext{margin-left:auto;color:var(--text-faint)}
+
+/* ============ 关于 / 通用 ============ */
+.about-section{margin:28px 0}
+.about-section h3{font-size:18px;font-weight:700;margin-bottom:14px}
+.about-list{display:flex;flex-direction:column;gap:10px;color:var(--text-sub);font-size:15px}
+.about-list li{margin-left:20px}
+
+/* ============ 赞赏 ============ */
+.reward-qr{width:180px;height:180px;border-radius:var(--radius);background:var(--bg-soft);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-size:13px;margin:18px 0;text-align:center}
+
+/* ============ 回到顶部 ============ */
+.to-top{position:fixed;right:26px;bottom:26px;z-index:25;width:42px;height:42px;border-radius:14px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);color:var(--text-sub);display:none;align-items:center;justify-content:center}
+.to-top.show{display:flex}
+.to-top svg{width:19px;height:19px}
+
+/* ============ 页脚 ============ */
+footer{border-top:1px solid var(--border);padding:26px 24px;text-align:center;color:var(--text-faint);font-size:12.5px;line-height:1.9}
+
+/* ============ 响应式 ============ */
+@media(max-width:720px){
+  .project-grid,.friend-grid{grid-template-columns:1fr}
+  .container{padding:24px 20px 64px}
+  .home-name{font-size:38px}
+  .post-meta .date{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<header>
+  <div class="nav-bar">
+    <a class="brand" href="#/" data-nav>
+      <span class="brand-mark">K</span>
+      <span>KZUAU</span>
+    </a>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="切换深浅色">
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn" id="menuBtn" aria-label="菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 抽屉菜单 -->
+<div class="drawer-mask" id="drawerMask"></div>
+<nav class="drawer" id="drawer" aria-label="站点导航">
+  <div class="drawer-title">导航</div>
+  <a href="#/" data-nav><span class="dot"></span>首页</a>
+  <a href="#/blog" data-nav><span class="dot"></span>博客</a>
+  <a href="#/tags" data-nav><span class="dot"></span>标签</a>
+  <a href="#/archives" data-nav><span class="dot"></span>归档</a>
+  <a href="#/projects" data-nav><span class="dot"></span>项目</a>
+  <a href="#/notes" data-nav><span class="dot"></span>笔记</a>
+  <a href="#/nav" data-nav><span class="dot"></span>导航</a>
+  <a href="#/friends" data-nav><span class="dot"></span>友情链接</a>
+  <a href="#/sponsor" data-nav><span class="dot"></span>喝杯奶茶</a>
+  <a href="#/about" data-nav><span class="dot"></span>关于我</a>
+</nav>
+
+<!-- 搜索弹窗 -->
+<div class="search-mask" id="searchMask">
+  <div class="search-panel">
+    <div class="search-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="searchInput" placeholder="搜索文章、笔记、项目…" autocomplete="off">
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- 视图渲染区 -->
+<main id="view"></main>
+
+<!-- 回到顶部 -->
+<button class="to-top" id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<footer>
+  <div>© <span id="year"></span> KZUAU · 炖了个鱿鱼　·　本页由本人设计与维护</div>
+</footer>
+
+<script>
+/* ==================== 站点数据 ==================== */
+const CATS = {
+  '写作': 'c-violet', '生活': 'c-teal', '随笔': 'c-blue', '日常': 'c-amber', '备份': 'c-pink'
+};
+const TAG_COLORS = ['c-blue','c-violet','c-pink','c-amber','c-teal'];
+
+const posts = [
+  {
+    id:'welcome', title:'你好，欢迎来到我的小站', category:'随笔',
+    words:320, minutes:2, tags:['生活','随笔'], date:'2026-12-01',
+    body:`
+      <p>这里是我的个人小站，记录码字日常、生活碎片与一些感兴趣的事物。站点会持续更新，欢迎常来看看。</p>
+      <h2>📚 这里有什么</h2>
+      <ul>
+        <li><strong>博客</strong>：写作进度、生活记录与随笔感想</li>
+        <li><strong>笔记</strong>：平时积累的短文与备忘</li>
+        <li><strong>项目</strong>：自己动手做过的小工具与页面</li>
+      </ul>
+      <h2>🎯 一点说明</h2>
+      <p>内容以个人记录为主，排版尽量简单干净。如果想联系我，可以通过页面上的邮箱找到我。</p>
+      <blockquote>保持热爱，持续连载。</blockquote>`
+  },
+  {
+    id:'novel-one', title:'连载笔记 · 作品一', category:'写作',
+    words:120, minutes:1, tags:['小说','写作'], date:'2026-11-28',
+    body:`
+      <p>记录第一部连载作品的构思与更新进度。</p>
+      <h2>📖 当前状态</h2>
+      <ul>
+        <li>剧情主线：待定</li>
+        <li>更新频率：持续连载中</li>
+        <li>标签：小说、写作</li>
+      </ul>
+      <p>后续会在这里补充作品简介、角色设定与章节大纲。</p>`
+  },
+  {
+    id:'novel-two', title:'连载笔记 · 作品二', category:'写作',
+    words:96, minutes:1, tags:['小说'], date:'2026-11-20',
+    body:`
+      <p>第二部作品的备忘与灵感记录。</p>
+      <h2>💡 灵感碎片</h2>
+      <ul>
+        <li>方向：待定</li>
+        <li>看点：待定</li>
+      </ul>`
+  },
+  {
+    id:'life-01', title:'生活碎片 · 十一月', category:'日常',
+    words:210, minutes:1, tags:['日常','生活'], date:'2026-11-15',
+    body:`
+      <p>这个月读完了几本书，也把想做的小页面慢慢搭了起来。</p>
+      <h2>📝 小事记录</h2>
+      <ol>
+        <li>整理了书单与待办</li>
+        <li>把个人主页的样式确定下来</li>
+        <li>保持规律作息</li>
+      </ol>`
+  }
+];
+
+const projects = [
+  { name:'kzau-home', desc:'当前这个个人站点，静态页面，简洁干净的排版。', lang:'HTML', langColor:'#e34c26', stars:0, forks:0, license:'MIT', url:'#' },
+  { name:'novel-notes', desc:'写作资料与大纲整理的本地备忘清单。', lang:'Markdown', langColor:'#519aba', stars:0, forks:0, license:'—', url:'#' },
+  { name:'toolbox', desc:'日常自用的小脚本与效率工具合集（持续补充）。', lang:'JavaScript', langColor:'#f1e05a', stars:0, forks:0, license:'—', url:'#' }
+];
+
+const notes = [
+  { id:'note-20251122', title:'2025.11.22', date:'2025-11-22', desc:'欢迎来到我的记事本！这里记录学习与生活的点滴。持续更新中…' },
+  { id:'note-20251120', title:'2025.11.20', date:'2025-11-20', desc:'把常用的网站与书签整理了一遍。' }
+];
+
+const navLinks = [
+  { emoji:'🔍', name:'页面导航', desc:'站内各栏目入口', url:'#/nav' },
+  { emoji:'📊', name:'博客', desc:'文章列表与归档', url:'#/blog' },
+  { emoji:'💻', name:'项目', desc:'做过的小工具与页面', url:'#/projects' },
+  { emoji:'📮', name:'邮箱', desc:'hello@example.com', url:'mailto:hello@example.com' },
+  { emoji:'⭐', name:'GitHub', desc:'代码仓库', url:'#' }
+];
+
+const friends = [
+  { group:'社区', items:[
+    { name:'示例社区', desc:'一个示例社区链接', url:'#' },
+    { name:'示例论坛', desc:'一个示例论坛链接', url:'#' }
+  ]},
+  { group:'网友', items:[
+    { name:'示例友站', desc:'探索无限可能', url:'#' }
+  ]},
+  { group:'开源项目', items:[
+    { name:'示例项目', desc:'你的项目，你的服务器', url:'#' }
+  ]}
+];
+
+/* ==================== 工具函数 ==================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tagClass = t => TAG_COLORS[Array.from(t).reduce((a,c)=>a+c.charCodeAt(0),0) % TAG_COLORS.length];
+function minutesText(m){ return m < 1 ? '小于 1 分钟' : '约 ' + m + ' 分钟'; }
+
+/* ==================== 主题 ==================== */
+const root = document.documentElement;
+function applyTheme(t){
+  root.setAttribute('data-theme', t);
+  $('#iconMoon').style.display = t === 'dark' ? 'none' : 'block';
+  $('#iconSun').style.display = t === 'dark' ? 'block' : 'none';
+  try{ localStorage.setItem('kz-theme', t); }catch(e){}
+}
+let saved = 'light';
+try{ saved = localStorage.getItem('kz-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }catch(e){}
+applyTheme(saved);
+$('#themeBtn').addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+/* ==================== 抽屉菜单 ==================== */
+const drawer = $('#drawer'), drawerMask = $('#drawerMask');
+function setDrawer(open){ drawer.classList.toggle('open', open); drawerMask.classList.toggle('open', open); }
+$('#menuBtn').addEventListener('click', () => setDrawer(true));
+drawerMask.addEventListener('click', () => setDrawer(false));
+
+/* ==================== 搜索 ==================== */
+const searchMask = $('#searchMask'), searchInput = $('#searchInput'), searchResults = $('#searchResults');
+function openSearch(){ searchMask.classList.add('open'); searchInput.value=''; renderSearch(''); setTimeout(()=>searchInput.focus(),80); }
+function closeSearch(){ searchMask.classList.remove('open'); }
+$('#searchBtn').addEventListener('click', openSearch);
+searchMask.addEventListener('click', e => { if(e.target === searchMask) closeSearch(); });
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ closeSearch(); setDrawer(false); }
+  if((e.ctrlKey || e.metaKey) && e.key === 'k'){ e.preventDefault(); openSearch(); }
+});
+function searchIndex(){
+  const items = [];
+  posts.forEach(p => items.push({ type:'文章', title:p.title, desc:p.category + ' · ' + p.date, url:'#/post/' + p.id, kw:(p.title+p.tags.join('')+p.category).toLowerCase() }));
+  notes.forEach(n => items.push({ type:'笔记', title:n.title, desc:n.desc, url:'#/notes', kw:(n.title+n.desc).toLowerCase() }));
+  projects.forEach(p => items.push({ type:'项目', title:p.name, desc:p.desc, url:'#/projects', kw:(p.name+p.desc+p.lang).toLowerCase() }));
+  navLinks.forEach(n => items.push({ type:'导航', title:n.name, desc:n.desc, url:n.url, kw:(n.name+n.desc).toLowerCase() }));
+  return items;
+}
+function renderSearch(q){
+  q = q.trim().toLowerCase();
+  const all = searchIndex();
+  const hit = q ? all.filter(i => i.kw.includes(q)) : all.slice(0, 8);
+  if(!hit.length){ searchResults.innerHTML = '<div class="search-empty">没有找到相关内容</div>'; return; }
+  searchResults.innerHTML = hit.map(i =>
+    `<a class="search-item" href="${i.url}" data-search-go><div class="t">${esc(i.title)}</div><div class="s">${esc(i.type)} · ${esc(i.desc)}</div></a>`
+  ).join('');
+}
+searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+searchResults.addEventListener('click', e => { if(e.target.closest('[data-search-go]')) closeSearch(); });
+
+/* ==================== 视图渲染 ==================== */
+const view = $('#view');
+const iconDoc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+const iconClock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const iconTag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>';
+const iconDate = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+
+function metaLine(p, withDate=true){
+  return `<div class="post-meta">
+    <span class="item">${iconDoc} 约 ${p.words} 字</span>
+    <span class="item">${iconClock} ${minutesText(p.minutes)}</span>
+    <span class="item">${iconTag} ${p.tags.map(t=>`<span class="chip ${tagClass(t)}">${esc(t)}</span>`).join('')}</span>
+    ${withDate ? `<span class="item date">${iconDate} ${p.date}</span>` : ''}
+  </div>`;
+}
+
+const routes = {
+  /* ---- 首页 ---- */
+  home(){
+    return `
+    <div class="blob-layer" aria-hidden="true">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+    </div>
+    <section class="home">
+      <h1 class="home-name">KZUAU</h1>
+      <div class="home-head">一个写故事的普通人</div>
+      <p class="home-desc">关于码字、生活，以及那些无意义却有意义的小事。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#/blog">博客</a>
+        <a class="btn btn-secondary" href="#" target="_blank" rel="noopener">Github <span>→</span></a>
+      </div>
+    </section>`;
+  },
+  /* ---- 博客列表 ---- */
+  blog(){
+    const list = posts.map(p => `
+      <article class="post-item">
+        <div class="post-title"><a href="#/post/${p.id}">${esc(p.title)}</a></div>
+        ${metaLine(p)}
+      </article>`).join('');
+    return `<div class="container"><h1 class="page-title">博客</h1>
+      <div class="page-meta"><span class="item">${iconDoc} 共 ${posts.length} 篇</span><span class="item">${iconClock} 持续更新</span></div>
+      <div class="post-list">${list}</div></div>`;
+  },
+  /* ---- 文章 / 笔记详情 ---- */
+  post(id){
+    const p = posts.find(x => x.id === id);
+    if(p) return this.postView(p);
+    const n = notes.find(x => x.id === id);
+    if(n) return this.noteView(n);
+    return routes.notfound();
+  },
+  postView(p){
+    const idx = posts.findIndex(x => x.id === id);
+    const next = posts[idx + 1];
+    return `<div class="container">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span class="sep">›</span>
+        <a href="#/blog">Blog</a><span class="sep">›</span>
+        <a href="#/tags">${esc(p.category)}</a><span class="sep">›</span>
+        <span class="current">${esc(p.title)}</span>
+      </nav>
+      <h1 class="page-title">${esc(p.title)}</h1>
+      ${metaLine(p)}
+      <div class="article">${p.body}</div>
+      <div class="article-foot"><span>贡献者：KZUAU</span><span>更新于 ${p.date}</span></div>
+      ${next ? `<a class="next-card" href="#/post/${next.id}">
+        <div><div class="label">下一篇</div><div class="title">${esc(next.title)}</div></div>
+        <span>→</span></a>` : ''}
+    </div>`;
+  },
+  noteView(n){
+    return `<div class="container">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span class="sep">›</span>
+        <a href="#/notes">笔记</a><span class="sep">›</span>
+        <span class="current">${esc(n.title)}</span>
+      </nav>
+      <h1 class="page-title">${esc(n.title)}</h1>
+      <div class="page-meta"><span class="item">${iconDate} ${n.date}</span></div>
+      <div class="article"><p>${esc(n.desc)}</p></div>
+    </div>`;
+  },
+  /* ---- 标签 ---- */
+  tags(){
+    const map = {};
+    posts.forEach(p => p.tags.forEach(t => { map[t] = (map[t]||0)+1; }));
+    const cloud = Object.keys(map).map(t =>
+      `<a class="chip ${tagClass(t)}" href="#/blog">${esc(t)}<span class="count">${map[t]}</span></a>`).join('');
+    return `<div class="container"><h1 class="page-title">标签</h1>
+      <div class="page-meta"><span class="item">${iconTag} ${Object.keys(map).length} 个标签</span></div>
+      <div class="tag-cloud">${cloud}</div></div>`;
+  },
+  /* ---- 归档 ---- */
+  archives(){
+    const byYear = {};
+    posts.forEach(p => { const y = p.date.slice(0,4); (byYear[y] = byYear[y]||[]).push(p); });
+    const blocks = Object.keys(byYear).sort().reverse().map(y => `
+      <div class="archive-year">${y} · ${byYear[y].length} 篇</div>
+      ${byYear[y].map(p => `<div class="archive-item"><a href="#/post/${p.id}">${esc(p.title)}</a><span class="date">${p.date.slice(5)}</span></div>`).join('')}
+    `).join('');
+    return `<div class="container"><h1 class="page-title">归档</h1>
+      <div class="page-meta"><span class="item">${iconDate} 按时间整理</span></div>${blocks}</div>`;
+  },
+  /* ---- 项目 ---- */
+  projects(){
+    const cards = projects.map(p => `
+      <article class="project-card">
+        <div class="project-head">
+          <a class="project-name" href="${p.url}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 4v-3.5a3.5 3.5 0 0 0-1-2.5c3-.3 6-1.5 6-7a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 5.5 3 6.7 6 7a3.5 3.5 0 0 0-1 2.5V19"/></svg>
+            ${esc(p.name)}</a>
+          <span class="pub-tag">Public</span>
+        </div>
+        <p class="project-desc">${esc(p.desc)}</p>
+        <div class="project-meta">
+          <span><span class="lang-dot" style="background:${p.langColor}"></span>${esc(p.lang)}</span>
+          <span>Stars: ${p.stars}</span><span>Forks: ${p.forks}</span><span>License: ${esc(p.license)}</span>
+        </div>
+      </article>`).join('');
+    return `<div class="container wide"><h1 class="page-title">项目</h1>
+      <div class="page-meta"><span class="item">${iconDoc} ${projects.length} 个项目</span></div>
+      <div class="project-grid">${cards}</div></div>`;
+  },
+  /* ---- 笔记 ---- */
+  notes(){
+    const list = notes.map(n => `
+      <article class="post-item">
+        <div class="post-title"><a href="#/post/${n.id}">${esc(n.title)}</a></div>
+        <p style="color:var(--text-sub);font-size:14px;margin-top:8px">${esc(n.desc)}</p>
+        <div class="post-meta"><span class="item date">${iconDate} ${n.date}</span></div>
+      </article>`).join('');
+    return `<div class="container"><h1 class="page-title">笔记</h1>
+      <div class="page-meta"><span class="item">${iconDoc} ${notes.length} 条笔记</span></div>
+      <div class="post-list">${list}</div></div>`;
+  },
+  /* ---- 导航 ---- */
+  nav(){
+    const items = navLinks.map(n => `
+      <a class="nav-link" href="${n.url}">
+        <span class="emoji">${n.emoji}</span>
+        <span><span class="n">${esc(n.name)}</span><div class="d">${esc(n.desc)}</div></span>
+        <span class="ext">↗</span>
+      </a>`).join('');
+    return `<div class="container"><h1 class="page-title">导航</h1>
+      <div class="page-meta"><span class="item">${iconDoc} 常用入口</span></div>
+      <div class="nav-list">${items}</div></div>`;
+  },
+  /* ---- 友链 ---- */
+  friends(){
+    const groups = friends.map(g => `
+      <div class="friend-group">
+        <h3>${esc(g.group)}</h3>
+        <div class="friend-grid">
+          ${g.items.map(f => `
+            <a class="friend-card" href="${f.url}" target="_blank" rel="noopener">
+              <span class="friend-avatar">${esc(f.name.slice(0,1))}</span>
+              <span><span class="friend-name">${esc(f.name)}</span><div class="friend-desc">${esc(f.desc)}</div></span>
+            </a>`).join('')}
+        </div>
+      </div>`).join('');
+    return `<div class="container wide"><h1 class="page-title" style="text-align:center">友情链接</h1>
+      <div class="friend-group" style="margin-top:10px">${groups}</div>
+      <p style="color:var(--text-sub);font-size:14px">希望交换友链的朋友，可以通过邮箱联系我。</p></div>`;
+  },
+  /* ---- 赞赏 ---- */
+  sponsor(){
+    return `<div class="container">
+      <h1 class="page-title">喝杯奶茶</h1>
+      <div class="page-meta"><span class="item">${iconDate} 感谢支持</span></div>
+      <p style="color:var(--text-sub);line-height:1.9">如果觉得我的内容对你有帮助，可以请我喝杯奶茶，感谢大家的支持！</p>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:18px">
+        <div class="reward-qr">支付宝<br>赞赏码（待补充）</div>
+        <div class="reward-qr">微信<br>赞赏码（待补充）</div>
+      </div>
+      <div class="about-section"><h3>🧾 打赏记录</h3>
+        <div class="article"><table><thead><tr><th>昵称</th><th>日期</th><th>金额</th><th>备注</th></tr></thead>
+        <tbody><tr><td colspan="4" style="color:var(--text-faint)">暂无记录</td></tr></tbody></table></div>
+      </div></div>`;
+  },
+  /* ---- 关于 ---- */
+  about(){
+    return `<div class="container">
+      <h1 class="page-title">关于我</h1>
+      <div class="page-meta"><span class="item">${iconDoc} 个人简介</span></div>
+      <div class="article">
+        <h2>💻 技术栈</h2>
+        <div class="about-section">
+          <h3>前端</h3>
+          <ul class="about-list">
+            <li>HTML / CSS / JavaScript — 页面构建与交互</li>
+            <li>Vue.js — 主要前端框架</li>
+            <li>原生样式 — 简洁现代化的界面设计</li>
+          </ul>
+        </div>
+        <h2>📬 联系方式</h2>
+        <ul class="about-list">
+          <li>邮箱：hello@example.com</li>
+          <li>GitHub：见导航栏链接</li>
+        </ul>
+        <h2>🎯 关于本站</h2>
+        <p>本站记录我的写作进度、技术学习、项目经验和生活感悟，持续更新中。欢迎访问<a href="#/blog">博客</a>了解更多内容。</p>
+      </div>
+      <div class="article-foot"><span>贡献者：KZUAU</span><span>最后更新于：2026-12-01</span></div>
+    </div>`;
+  },
+  notfound(){
+    return `<div class="container" style="text-align:center;padding-top:12vh">
+      <h1 class="page-title">页面不存在</h1>
+      <p style="color:var(--text-sub);margin-bottom:26px">你要找的页面走丢了。</p>
+      <a class="btn btn-primary" href="#/">回到首页</a></div>`;
+  }
+};
+
+/* ==================== 路由 ==================== */
+function router(){
+  const hash = location.hash || '#/';
+  const parts = hash.replace(/^#\//, '').split('/').filter(Boolean);
+  let html;
+  if(parts.length === 0) html = routes.home();
+  else if(parts[0] === 'post' && parts[1]) html = routes.post(parts[1]);
+  else if(routes[parts[0]]) html = routes[parts[0]]();
+  else html = routes.notfound();
+  view.innerHTML = html;
+  setDrawer(false);
+  window.scrollTo({top:0});
+  // 高亮当前菜单
+  document.querySelectorAll('.drawer a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === hash);
+  });
+}
+window.addEventListener('hashchange', router);
+window.addEventListener('DOMContentLoaded', router);
+router();
+
+/* ==================== 回到顶部 ==================== */
+const toTop = $('#toTop');
+addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 400));
+toTop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+
+/* ==================== 年份 ==================== */
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
