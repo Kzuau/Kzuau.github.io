@@ -620,16 +620,16 @@ body.is-home .footer-links{display:none}
    毛玻璃升级层（覆盖基础样式）
    ============================================================ */
 :root{
-  --glass-blur:blur(22px) saturate(1.75);
-  --glass-blur-strong:blur(30px) saturate(1.8);
+  --glass-blur:blur(10px) saturate(1.4);
+  --glass-blur-strong:blur(16px) saturate(1.5);
   --radius:16px;
   --radius-sm:12px;
 }
 html[data-theme="light"]{
   --bg:#f3eef4;
-  --card:rgba(255,255,255,.62);
-  --glass:rgba(255,255,255,.62);
-  --glass-strong:rgba(255,255,255,.80);
+  --card:rgba(255,255,255,.66);
+  --glass:rgba(255,255,255,.66);
+  --glass-strong:rgba(255,255,255,.82);
   --glass-border:rgba(255,255,255,.72);
   --text:#3a2f3f;
   --text-sub:#5f5468;
@@ -652,9 +652,9 @@ html[data-theme="light"]{
 }
 html[data-theme="dark"]{
   --bg:#171221;
-  --card:rgba(28,22,36,.62);
-  --glass:rgba(28,22,36,.60);
-  --glass-strong:rgba(26,20,34,.82);
+  --card:rgba(28,22,36,.66);
+  --glass:rgba(28,22,36,.64);
+  --glass-strong:rgba(26,20,34,.84);
   --glass-border:rgba(255,255,255,.13);
   --text:#f2ebf6;
   --text-sub:#c2b4cc;
@@ -688,8 +688,8 @@ body.is-home .bg-fx{
   content:"";position:absolute;inset:-4%;
   background-image:url("assets/bg-pc.jpg");
   background-size:cover;background-position:center 24%;background-repeat:no-repeat;
-  filter:blur(6px) saturate(1.06);
-  transform:scale(1.06);
+  filter:blur(3px) saturate(1.06);
+  transform:scale(1.03);
 }
 .bg-fx::after{
   content:"";position:absolute;inset:0;
@@ -698,7 +698,7 @@ body.is-home .bg-fx{
 html[data-theme="dark"] .bg-fx::before{filter:blur(3px) brightness(.46) saturate(.92)}
 html[data-theme="dark"] .bg-fx::after{background:linear-gradient(180deg,rgba(13,10,20,.52) 0%,rgba(11,8,18,.70) 60%,rgba(10,7,16,.80) 100%)}
 @media(max-width:900px){
-  .bg-fx::before{background-image:url("assets/bg-mobile.jpg");background-position:center 42%;filter:blur(7px) saturate(1.05)}
+  .bg-fx::before{background-image:url("assets/bg-mobile.jpg");background-position:center 42%;filter:blur(4px) saturate(1.05)}
   .bg-fx::after{background:linear-gradient(180deg,rgba(255,251,253,.16) 0%,rgba(255,247,252,.34) 40%,rgba(252,245,253,.60) 100%)}
 }
 @media(max-width:520px){
@@ -869,6 +869,116 @@ html[data-theme="dark"] body.is-home footer{background:linear-gradient(180deg,rg
 }
 html[data-theme="dark"] .hero::before{
   background:radial-gradient(closest-side,rgba(10,7,16,.42),rgba(10,7,16,.18) 55%,rgba(10,7,16,0) 78%);
+}
+
+/* ============================================================
+   动效层：进入动画 + 图标微交互
+   ============================================================ */
+@keyframes kzFadeUp{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes kzFadeScale{from{opacity:0;transform:translate3d(0,10px,0) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kzFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes kzBgDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1.3%,-1.1%,0)}}
+@keyframes kzGlow{0%,100%{box-shadow:0 0 0 0 rgba(194,105,156,.34)}50%{box-shadow:0 0 0 10px rgba(194,105,156,0)}}
+@keyframes kzPop{0%{transform:scale(.86)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* 背景缓慢漂移，让毛玻璃有“活”的感觉 */
+.bg-fx::before{animation:kzBgDrift 46s ease-in-out infinite alternate}
+
+/* 顶栏首次进入 */
+@keyframes kzHeaderIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+header{animation:kzHeaderIn .5s .04s cubic-bezier(.2,.8,.25,1) backwards}
+
+/* 页面切换：只做淡入，避免与子元素动画叠加位移 */
+#view.enter{animation:kzFadeIn .32s ease both}
+
+/* 逐项进入（由 JS 打上 .anim 与 --d） */
+.anim{animation:kzFadeUp .62s cubic-bezier(.22,.8,.28,1) backwards;animation-delay:var(--d,0ms)}
+.anim-scale{animation:kzFadeScale .58s cubic-bezier(.22,.8,.28,1) backwards;animation-delay:var(--d,0ms)}
+
+/* 顶栏图标 */
+.icon-btn{
+  transition:background .2s ease,color .2s ease,transform .3s cubic-bezier(.2,.8,.25,1);
+}
+.icon-btn:hover{transform:translateY(-2px) scale(1.07)}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn svg{transition:transform .4s cubic-bezier(.2,.8,.25,1)}
+#themeBtn:hover svg{transform:rotate(28deg)}
+#searchBtn:hover svg,#navSearchBtn:hover svg{transform:scale(1.12)}
+#menuBtn:hover svg{transform:translateX(2px)}
+#toTop:hover svg{transform:translateY(-2px)}
+#toTop svg{transition:transform .3s cubic-bezier(.2,.8,.25,1)}
+
+/* 品牌头像 */
+.brand-mark{transition:transform .38s cubic-bezier(.2,.8,.25,1),box-shadow .38s ease}
+.brand:hover .brand-mark{transform:rotate(-7deg) scale(1.09);box-shadow:0 6px 18px rgba(150,80,130,.42)}
+
+/* 导航下划线 */
+.nav-links a{position:relative}
+.nav-links a::after{
+  content:"";position:absolute;left:2px;right:2px;bottom:0;height:1.5px;border-radius:2px;
+  background:currentColor;transform:scaleX(0);transform-origin:left center;
+  transition:transform .26s cubic-bezier(.2,.8,.25,1);
+}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a.active::after{transform:scaleX(1);opacity:.6}
+
+/* 搜索胶囊 */
+.nav-search{transition:background .2s ease,border-color .2s ease,transform .3s cubic-bezier(.2,.8,.25,1),box-shadow .3s ease}
+.nav-search:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(120,80,130,.16)}
+
+/* 按钮 */
+.btn{transition:background .22s ease,color .22s ease,box-shadow .28s ease,transform .28s cubic-bezier(.2,.8,.25,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn span{display:inline-block;transition:transform .28s cubic-bezier(.2,.8,.25,1)}
+.btn:hover span{transform:translateX(3px)}
+
+/* 卡片内图标 */
+.q-icon{transition:transform .38s cubic-bezier(.2,.8,.25,1),color .2s ease}
+.quick-card:hover .q-icon{transform:rotate(-8deg) scale(1.09);color:var(--link)}
+.contact-badge{transition:transform .38s cubic-bezier(.2,.8,.25,1)}
+.contact-card:hover .contact-badge{transform:rotate(-6deg) scale(1.07)}
+.nav-link .badge{transition:transform .38s cubic-bezier(.2,.8,.25,1)}
+.nav-link:hover .badge{transform:translateX(2px) scale(1.06)}
+.nav-link .ext{transition:transform .3s cubic-bezier(.2,.8,.25,1)}
+.nav-link:hover .ext{transform:translateX(4px)}
+.project-name svg{transition:transform .38s cubic-bezier(.2,.8,.25,1)}
+.project-card:hover .project-name svg{transform:rotate(-9deg) scale(1.12)}
+.side-links a,.side-links button{
+  transition:transform .3s cubic-bezier(.2,.8,.25,1),color .2s ease,border-color .2s ease,background .2s ease;
+}
+.side-links a:hover,.side-links button:hover{transform:translateY(-2px) scale(1.12)}
+.side-links svg{transition:transform .3s ease}
+.side-links a:hover svg{transform:rotate(-8deg)}
+
+/* 小控件 */
+.copy-btn,.share-btn{transition:transform .22s cubic-bezier(.2,.8,.25,1),color .2s ease,border-color .2s ease,background .2s ease}
+.copy-btn:active,.share-btn:active{transform:scale(.94)}
+.code-copy:active{transform:scale(.94)}
+.copy-btn:hover,.share-btn:hover{transform:translateY(-1px)}
+
+/* 标签 */
+.chip{transition:transform .24s cubic-bezier(.2,.8,.25,1),filter .2s ease,box-shadow .24s ease,color .2s ease,border-color .2s ease}
+.chip:hover{transform:translateY(-2px);filter:brightness(1.02);box-shadow:0 5px 14px rgba(120,80,140,.18)}
+
+/* 时间线 / 列表项微动 */
+.archive-item a{transition:transform .25s cubic-bezier(.2,.8,.25,1),color .2s ease}
+.archive-item:hover a{transform:translateX(3px);color:var(--link)}
+
+/* 页脚链接 */
+.footer-links a{transition:color .2s ease,transform .25s cubic-bezier(.2,.8,.25,1)}
+.footer-links a:hover{transform:translateY(-1px)}
+
+/* 空状态徽记呼吸 */
+.empty-mark{animation:kzGlow 3.4s ease-out infinite}
+
+/* 主题图标切换时轻微弹跳 */
+#iconSun,#iconMoon{animation:kzPop .35s cubic-bezier(.2,.8,.25,1) both}
+
+@media(prefers-reduced-motion:reduce){
+  .bg-fx::before,.empty-mark,.anim,.anim-scale{animation:none !important}
+  .anim,.anim-scale{opacity:1 !important;transform:none !important}
+  #view.enter{animation:none !important}
 }
 
 </style>
@@ -1659,6 +1769,36 @@ function setupArticle(){
   }
 }
 
+/* ==================== 进入动效 ==================== */
+function applyEnterAnimations(){
+  const groups = ['.hero','.page-head','.post-list','.post-grid','.project-grid',
+                  '.contact-grid','.nav-list','.about-grid','.sidebar','.quick-grid','.tag-cloud'];
+  groups.forEach(sel => {
+    document.querySelectorAll(sel).forEach((box, bi) => {
+      Array.from(box.children).forEach((el, i) => {
+        if(!el || el.nodeType !== 1) return;
+        el.classList.add('anim');
+        el.style.setProperty('--d', Math.min(bi * 70 + i * 55, 620) + 'ms');
+      });
+    });
+  });
+  const main = document.querySelector('.article-main');
+  if(main){
+    main.classList.add('anim-scale');
+    main.style.setProperty('--d','0ms');
+  }
+  const toc = document.querySelector('.toc');
+  if(toc){
+    toc.classList.add('anim');
+    toc.style.setProperty('--d','140ms');
+  }
+  const bc = document.querySelector('.breadcrumb');
+  if(bc){
+    bc.classList.add('anim');
+    bc.style.setProperty('--d','0ms');
+  }
+}
+
 /* ==================== 路由 ==================== */
 const ROUTE_META = {
   home: { key:'home' },
@@ -1748,6 +1888,8 @@ function router(){
   view.classList.remove('enter');
   void view.offsetWidth;
   view.classList.add('enter');
+
+  applyEnterAnimations();
 
   try{ window.scrollTo({top:0, left:0, behavior:'instant'}); }catch(e){ window.scrollTo(0,0); }
 
