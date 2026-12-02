@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>鱿鱼炖墨汁 · KZUAU</title>
 <meta name="description" content="鱿鱼炖墨汁（KZUAU）的个人主页：记录码字、生活，以及那些无意义却有意义的小事。">
-<meta name="theme-color" content="#f6f7f9" id="themeColor">
+<meta name="theme-color" content="#f3eef4" id="themeColor">
 <link rel="canonical" href="https://kzuau.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b8ca8'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="assets/avatar-180.jpg">
+<link rel="apple-touch-icon" href="assets/avatar-180.jpg">
+<link rel="preload" as="image" href="assets/bg-pc.jpg" media="(min-width:901px)">
+<link rel="preload" as="image" href="assets/bg-mobile.jpg" media="(max-width:900px)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="鱿鱼炖墨汁 · KZUAU">
 <meta property="og:title" content="鱿鱼炖墨汁 · KZUAU">
 <meta property="og:description" content="一个写故事的普通人。记录码字、生活，以及那些无意义却有意义的小事。">
 <meta property="og:url" content="https://kzuau.github.io/">
+<meta property="og:image" content="https://kzuau.github.io/assets/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="鱿鱼炖墨汁 · KZUAU">
 <meta name="twitter:description" content="一个写故事的普通人。记录码字、生活，以及那些无意义却有意义的小事。">
@@ -612,6 +616,261 @@ body.is-home .footer-links{display:none}
   .code-copy{opacity:1}
 }
 
+/* ============================================================
+   毛玻璃升级层（覆盖基础样式）
+   ============================================================ */
+:root{
+  --glass-blur:blur(22px) saturate(1.75);
+  --glass-blur-strong:blur(30px) saturate(1.8);
+  --radius:16px;
+  --radius-sm:12px;
+}
+html[data-theme="light"]{
+  --bg:#f3eef4;
+  --card:rgba(255,255,255,.62);
+  --glass:rgba(255,255,255,.62);
+  --glass-strong:rgba(255,255,255,.80);
+  --glass-border:rgba(255,255,255,.72);
+  --text:#3a2f3f;
+  --text-sub:#5f5468;
+  --text-faint:#867a90;
+  --line:rgba(120,92,130,.14);
+  --line-soft:rgba(120,92,130,.08);
+  --bg-soft:rgba(255,255,255,.44);
+  --bg-soft-2:rgba(160,120,170,.12);
+  --link:#ab4d86;
+  --primary:#c2699c;
+  --primary-hover:#a94f84;
+  --btn-text:#fff;
+  --header-bg:transparent;
+  --card-shadow:0 10px 34px rgba(102,64,112,.15),inset 0 1px 0 rgba(255,255,255,.62);
+  --chip-blue:rgba(120,160,255,.24); --chip-blue-t:#3d6bc8;
+  --chip-violet:rgba(160,130,255,.24); --chip-violet-t:#7250c4;
+  --chip-pink:rgba(255,140,185,.26); --chip-pink-t:#c04a7c;
+  --chip-amber:rgba(245,185,90,.28); --chip-amber-t:#a56f14;
+  --chip-teal:rgba(70,205,180,.24); --chip-teal-t:#158a74;
+}
+html[data-theme="dark"]{
+  --bg:#171221;
+  --card:rgba(28,22,36,.62);
+  --glass:rgba(28,22,36,.60);
+  --glass-strong:rgba(26,20,34,.82);
+  --glass-border:rgba(255,255,255,.13);
+  --text:#f2ebf6;
+  --text-sub:#c2b4cc;
+  --text-faint:#94869f;
+  --line:rgba(255,255,255,.11);
+  --line-soft:rgba(255,255,255,.06);
+  --bg-soft:rgba(255,255,255,.06);
+  --bg-soft-2:rgba(255,255,255,.1);
+  --link:#f0a3cf;
+  --primary:#d178ab;
+  --primary-hover:#e28cbc;
+  --header-bg:transparent;
+  --card-shadow:0 10px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+  --chip-blue:rgba(120,160,255,.2); --chip-blue-t:#a8c0ff;
+  --chip-violet:rgba(170,140,255,.2); --chip-violet-t:#cbb4ff;
+  --chip-pink:rgba(255,140,185,.2); --chip-pink-t:#ffb0d2;
+  --chip-amber:rgba(245,185,90,.2); --chip-amber-t:#f3ce86;
+  --chip-teal:rgba(70,205,180,.2); --chip-teal-t:#8ce8d3;
+  --code-bg:#100d18;
+}
+html{background:var(--bg)}
+body,body.is-home{background:transparent}
+
+/* ---------- 背景图：PC / 平板 / 移动 ---------- */
+.bg-fx,
+body .bg-fx,
+body.is-home .bg-fx{
+  display:block;position:fixed;inset:0;z-index:-2;overflow:hidden;background:#e9e2ee;
+}
+.bg-fx::before{
+  content:"";position:absolute;inset:-4%;
+  background-image:url("assets/bg-pc.jpg");
+  background-size:cover;background-position:center 24%;background-repeat:no-repeat;
+  filter:blur(6px) saturate(1.06);
+  transform:scale(1.06);
+}
+.bg-fx::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,251,253,.14) 0%,rgba(255,247,252,.30) 42%,rgba(252,245,253,.52) 100%);
+}
+html[data-theme="dark"] .bg-fx::before{filter:blur(3px) brightness(.46) saturate(.92)}
+html[data-theme="dark"] .bg-fx::after{background:linear-gradient(180deg,rgba(13,10,20,.52) 0%,rgba(11,8,18,.70) 60%,rgba(10,7,16,.80) 100%)}
+@media(max-width:900px){
+  .bg-fx::before{background-image:url("assets/bg-mobile.jpg");background-position:center 42%;filter:blur(7px) saturate(1.05)}
+  .bg-fx::after{background:linear-gradient(180deg,rgba(255,251,253,.16) 0%,rgba(255,247,252,.34) 40%,rgba(252,245,253,.60) 100%)}
+}
+@media(max-width:520px){
+  .bg-fx::before{background-position:center 34%}
+}
+
+/* ---------- 顶栏：悬浮玻璃胶囊 ---------- */
+header,body:not(.is-home) header,header.scrolled{
+  background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+  padding:10px 16px 0;
+}
+.nav-shell{
+  height:58px;padding:0 14px 0 20px;border-radius:999px;
+  background:var(--glass-strong);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:0 8px 26px rgba(96,62,110,.16),inset 0 1px 0 rgba(255,255,255,.55);
+}
+html[data-theme="dark"] .nav-shell{box-shadow:0 8px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+.brand-mark-wrap{display:flex;align-items:center;flex-shrink:0}
+.brand-mark,
+.brand-mark:hover{
+  width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;
+  background:none;border:1.5px solid rgba(255,255,255,.85);
+  box-shadow:0 3px 10px rgba(150,80,130,.3);color:transparent;font-size:0;
+  overflow:hidden;
+}
+html[data-theme="dark"] .brand-mark{border-color:rgba(255,255,255,.22);box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.nav-links a{color:var(--text-sub)}
+.nav-links a.active{color:var(--link)}
+.nav-search{
+  background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+html[data-theme="dark"] .nav-search{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+
+/* ---------- 抽屉 / 搜索 ---------- */
+.drawer{
+  background:var(--glass-strong);border-right:1px solid var(--glass-border);
+  -webkit-backdrop-filter:var(--glass-blur-strong);backdrop-filter:var(--glass-blur-strong);
+  box-shadow:8px 0 40px rgba(80,50,100,.18);
+}
+.search-panel{
+  background:var(--glass-strong);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:var(--glass-blur-strong);backdrop-filter:var(--glass-blur-strong);
+  box-shadow:0 26px 70px rgba(70,40,90,.28);
+}
+.search-mask,.drawer-mask{background:rgba(30,18,40,.34)}
+
+/* ---------- 玻璃卡片通用 ---------- */
+.card,.post-row,.project-card,.nav-link,.contact-card,.empty,.profile,.panel,
+.side-card,.toc,.article-main,.post-nav-card,.tag-cloud,.reward-qr{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--card-shadow);
+}
+.card,.empty,.panel,.side-card,.post-nav-card,.tag-cloud{border-radius:var(--radius)}
+.article-main{border-radius:var(--radius)}
+.toc{border-radius:var(--radius)}
+.toc-inline{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-sm);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.reward-qr{border-style:dashed}
+/* 阅读面：更实一点，保证长文可读 */
+.article-main{background:var(--glass-strong);border-color:var(--glass-border)}
+.toc{background:var(--glass-strong)}
+html[data-theme="light"] .article-main,
+html[data-theme="light"] .toc{background:rgba(255,255,255,.76)}
+html[data-theme="dark"] .article-main,
+html[data-theme="dark"] .toc{background:rgba(24,19,32,.80)}
+.post-row:hover,.project-card:hover,.contact-card:hover,.nav-link:hover,.post-nav-card:hover{
+  box-shadow:0 16px 40px rgba(96,60,110,.22),inset 0 1px 0 rgba(255,255,255,.6);
+  border-color:rgba(255,255,255,.9);
+}
+html[data-theme="dark"] .post-row:hover,
+html[data-theme="dark"] .project-card:hover,
+html[data-theme="dark"] .contact-card:hover,
+html[data-theme="dark"] .nav-link:hover,
+html[data-theme="dark"] .post-nav-card:hover{
+  border-color:rgba(255,255,255,.22);box-shadow:0 16px 40px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] body .bg-fx,
+html[data-theme="dark"] body.is-home .bg-fx{background:#0d0a14}
+
+/* ---------- 头像 ---------- */
+.hero-avatar{
+  display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;
+  margin:0 auto 24px;border:3px solid rgba(255,255,255,.9);
+  box-shadow:0 14px 34px rgba(120,60,120,.26);
+}
+html[data-theme="dark"] .hero-avatar{border-color:rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.side-avatar{
+  display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;
+  margin:2px auto 12px;background:none;border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 20px rgba(130,70,130,.24);color:transparent;font-size:0;
+}
+.profile-avatar{
+  display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;
+  background:none;border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 10px 24px rgba(130,70,130,.24);color:transparent;font-size:0;
+}
+html[data-theme="dark"] .side-avatar,
+html[data-theme="dark"] .profile-avatar{border-color:rgba(255,255,255,.2)}
+
+/* ---------- 首页文字 ---------- */
+.hero{padding-top:56px}
+.hero-name{
+  background:linear-gradient(120deg,#c4578f 0%,#9a63d8 55%,#5b8fd5 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.hero h1{text-shadow:0 1px 26px rgba(255,255,255,.6)}
+.hero-sub{color:var(--text-sub);text-shadow:0 1px 18px rgba(255,255,255,.55)}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .hero-sub{text-shadow:0 1px 24px rgba(0,0,0,.55)}
+
+/* ---------- 按钮 ---------- */
+.btn-primary{
+  background:linear-gradient(135deg,#cf6fa4,#8f6fe0);color:#fff;
+  box-shadow:0 8px 22px rgba(170,80,140,.32);
+}
+.btn-primary:hover{background:linear-gradient(135deg,#c2588f,#7f5fd4);box-shadow:0 12px 28px rgba(170,80,140,.4);color:#fff}
+.btn-secondary{
+  background:var(--glass);border-color:var(--glass-border);color:var(--text);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--card-shadow);
+}
+.btn-secondary:hover{background:var(--glass-strong)}
+
+/* ---------- 标签 ---------- */
+.chip{
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+html[data-theme="dark"] .chip{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+
+/* ---------- 其他浮层 ---------- */
+.to-top{background:var(--glass-strong);border:1px solid var(--glass-border);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:0 8px 22px rgba(90,60,110,.2)}
+.toast{background:rgba(45,30,55,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;box-shadow:0 14px 34px rgba(60,35,80,.3)}
+.progress{background:linear-gradient(90deg,#d2719f,#8a6fe0)}
+footer{color:var(--text-faint);border-top:1px solid var(--line);text-shadow:0 1px 14px rgba(255,255,255,.5)}
+html[data-theme="dark"] footer{text-shadow:0 1px 14px rgba(0,0,0,.6);color:#b9a9c6}
+body.is-home footer{
+  border-top:0;background:linear-gradient(180deg,rgba(255,252,254,0),rgba(255,250,253,.52));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+html[data-theme="dark"] body.is-home footer{background:linear-gradient(180deg,rgba(10,7,16,0),rgba(10,7,16,.55))}
+
+/* ---------- 不支持时降级 ---------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-theme="light"]{--glass:rgba(255,255,255,.92);--glass-strong:rgba(255,255,255,.96)}
+  html[data-theme="dark"]{--glass:rgba(24,19,32,.94);--glass-strong:rgba(24,19,32,.97)}
+}
+@media(max-width:900px){
+  .nav-shell{height:56px}
+  header{padding:8px 12px 0}
+}
+/* 平板上保留导航链接，仅隐藏搜索胶囊 */
+@media(min-width:761px) and (max-width:860px){
+  .nav-links{display:flex;gap:18px}
+  .nav-search{display:none}
+  #searchBtn{display:flex}
+}
+/* 首页文字下方的柔和雾面光晕，提升可读性 */
+.hero{position:relative;isolation:isolate}
+.hero::before{
+  content:"";position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+  width:min(820px,94%);height:min(480px,72vh);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.58),rgba(255,255,255,.28) 55%,rgba(255,255,255,0) 78%);
+  filter:blur(4px);
+}
+html[data-theme="dark"] .hero::before{
+  background:radial-gradient(closest-side,rgba(10,7,16,.42),rgba(10,7,16,.18) 55%,rgba(10,7,16,0) 78%);
+}
+
 </style>
 </head>
 <body>
@@ -625,7 +884,7 @@ body.is-home .footer-links{display:none}
 <header id="header">
   <div class="nav-shell">
     <a class="brand" href="#/" data-navkey="home" aria-label="返回首页">
-      <span class="brand-mark">K</span>
+      <span class="brand-mark-wrap"><img class="brand-mark" src="assets/avatar-180.jpg" alt="" width="30" height="30" decoding="async"></span>
       <span>KZUAU</span>
     </a>
     <nav class="nav-links" aria-label="主导航">
@@ -873,7 +1132,7 @@ function applyTheme(t){
   $('#iconMoon').style.display = dark ? 'none' : 'block';
   $('#iconSun').style.display = dark ? 'block' : 'none';
   const meta = $('#themeColor');
-  if(meta) meta.setAttribute('content', dark ? '#15161a' : '#f6f7f9');
+  if(meta) meta.setAttribute('content', dark ? '#171221' : '#f3eef4');
   try{ localStorage.setItem('kz-theme', t); }catch(e){}
 }
 applyTheme(root.getAttribute('data-theme') || 'light');
@@ -1033,6 +1292,7 @@ const routes = {
   home(){
     return `
     <section class="hero">
+      <img class="hero-avatar" src="assets/avatar.jpg" srcset="assets/avatar-180.jpg 180w, assets/avatar.jpg 360w" sizes="96px" alt="鱿鱼炖墨汁的头像" width="96" height="96" fetchpriority="high">
       <div class="hero-name">${AUTHOR.name}</div>
       <h1>一个写故事的普通人</h1>
       <p class="hero-sub">关于码字、生活，以及那些无意义却有意义的小事。</p>
@@ -1065,7 +1325,7 @@ const routes = {
       </div>
       <aside class="sidebar">
         <div class="side-card profile-card">
-          <div class="side-avatar">鱿</div>
+          <img class="side-avatar" src="assets/avatar-180.jpg" alt="鱿鱼炖墨汁" width="64" height="64" loading="lazy">
           <div class="side-name">${AUTHOR.name}</div>
           <p class="side-bio">写小说，也写生活。<br>记录码字进度与日常片段。</p>
           <div class="side-links">
@@ -1311,7 +1571,7 @@ const routes = {
         <div class="page-eyebrow">About</div>
       </div>
       <div class="profile">
-        <div class="profile-avatar" aria-hidden="true">鱿</div>
+        <img class="profile-avatar" src="assets/avatar.jpg" alt="鱿鱼炖墨汁的头像" width="72" height="72">
         <div>
           <h1>${AUTHOR.name}</h1>
           <div class="aka">${AUTHOR.aka} · ${AUTHOR.tagline}</div>
