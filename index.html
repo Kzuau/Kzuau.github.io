@@ -2520,6 +2520,44 @@ $('#year').textContent = new Date().getFullYear();
   setTimeout(finish, full ? 5200 : 2600);
 })();
 
+/* 首次交互时解锁背景音乐：绕过浏览器对带声音自动播放的拦截 */
+(function(){
+  const KEY = 'kz-music-gesture';
+  if(sessionStorage.getItem(KEY)) return;
+  let armed = true;
+
+  function playerRoot(){
+    const p = document.querySelector('xf-music-player');
+    const box = p && p.shadowRoot && p.shadowRoot.querySelector('music-player-box');
+    return box && box.shadowRoot;
+  }
+  function isPlaying(br){ return !!(br && br.querySelector('.pause.show')); }
+  function start(tries){
+    const br = playerRoot();
+    if(!br || !br.querySelector('.play-control-btn')){
+      if(tries < 16) setTimeout(function(){ start(tries + 1); }, 300);
+      return;
+    }
+    if(document.documentElement.classList.contains('booting')){
+      setTimeout(function(){ start(tries); }, 260);
+      return;
+    }
+    if(!isPlaying(br)) br.querySelector('.play-control-btn').click();
+  }
+  function onGesture(e){
+    if(!armed) return;
+    armed = false;
+    sessionStorage.setItem(KEY, '1');
+    document.removeEventListener('pointerdown', onGesture, true);
+    document.removeEventListener('keydown', onGesture, true);
+    const path = e.composedPath ? e.composedPath() : [];
+    if(path.some(function(n){ return n && n.tagName === 'XF-MUSIC-PLAYER'; })) return;
+    start(0);
+  }
+  document.addEventListener('pointerdown', onGesture, true);
+  document.addEventListener('keydown', onGesture, true);
+})();
+
 router();
 </script>
 
