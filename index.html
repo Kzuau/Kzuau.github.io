@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>鱿鱼炖墨汁 · KZUAU</title>
-<meta name="description" content="鱿鱼炖墨汁（KZUAU）的个人主页：记录码字、生活，以及那些无意义却有意义的小事。">
+<meta name="description" content="鱿鱼炖墨汁（KZUAU）的个人主页：小说连载进度、日常碎片、项目与随笔，还有一台常驻的背景音乐播放器。">
 <meta name="theme-color" content="#f3eef4" id="themeColor">
 <link rel="canonical" href="https://kzuau.github.io/">
 <link rel="icon" href="assets/avatar-180.jpg">
@@ -14,12 +14,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="鱿鱼炖墨汁 · KZUAU">
 <meta property="og:title" content="鱿鱼炖墨汁 · KZUAU">
-<meta property="og:description" content="一个写故事的普通人。记录码字、生活，以及那些无意义却有意义的小事。">
+<meta property="og:description" content="一个写故事的普通人。记录小说连载、日常碎片与折腾过的小工具，站内常驻背景音乐。">
 <meta property="og:url" content="https://kzuau.github.io/">
 <meta property="og:image" content="https://kzuau.github.io/assets/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="鱿鱼炖墨汁 · KZUAU">
-<meta name="twitter:description" content="一个写故事的普通人。记录码字、生活，以及那些无意义却有意义的小事。">
+<meta name="twitter:description" content="一个写故事的普通人。记录小说连载、日常碎片与折腾过的小工具，站内常驻背景音乐。">
 <script>
 /* 首屏前应用主题，避免闪烁 */
 try{
@@ -38,8 +38,8 @@ window.setTimeout(function(){ document.documentElement.classList.remove('booting
   "alternateName":"KZUAU",
   "url":"https://kzuau.github.io/",
   "sameAs":["https://github.com/kzuau"],
-  "description":"一个写故事的普通人，记录码字、生活与日常。",
-  "knowsAbout":["写作","小说","日常生活"]
+  "description":"一个写故事的普通人，记录小说连载、日常碎片、项目与随笔。",
+  "knowsAbout":["写作","小说","日常生活","网页设计"]
 }
 </script>
 <style>
@@ -252,7 +252,8 @@ html[data-theme="dark"] .nav-search:hover{border-color:rgba(255,255,255,.2)}
 .home-section:first-of-type{padding-top:0}
 
 /* ================= 页面容器 ================= */
-.container{max-width:840px;margin:0 auto;padding:28px 24px 72px}
+.container{max-width:840px;margin:0 auto;padding:28px 24px 72px;transition:padding-left .3s ease}
+.about-container{transition:padding-left .3s ease}
 .container.wide{max-width:1120px}
 .page-head{margin-bottom:20px}
 .page-eyebrow{display:none}
@@ -323,7 +324,7 @@ html[data-theme="dark"] .post-row:hover{border-color:rgba(255,255,255,.18)}
 /* ================= 博客双栏 ================= */
 .blog-layout{
   max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) 264px;
-  gap:24px;align-items:start;padding-top:28px;
+  gap:24px;align-items:start;padding-top:28px;transition:padding-left .3s ease;
 }
 .blog-main{min-width:0}
 .sidebar{display:flex;flex-direction:column;gap:14px;position:sticky;top:84px}
@@ -354,7 +355,14 @@ html[data-theme="dark"] .post-row:hover{border-color:rgba(255,255,255,.18)}
 .side-stats .num{color:var(--text-faint);font-size:11.5px}
 
 /* ================= 文章 ================= */
-.article-container{max-width:1080px}
+.article-container{max-width:1080px;transition:padding-left .3s ease}
+@media(min-width:1100px){
+  body.kz-player-open .article-container{padding-left:max(170px,calc(340px - (100vw - 1080px) / 2))}
+  body.kz-player-open .about-container{padding-left:max(24px,calc(340px - (100vw - 840px) / 2))}
+  body.kz-player-open .blog-layout{padding-left:max(24px,calc(340px - (100vw - 1120px) / 2))}
+  body.kz-player-open .container:not(.blog-layout):not(.article-container):not(.about-container):not(.wide){padding-left:max(24px,calc(340px - (100vw - 840px) / 2))}
+  body.kz-player-open .container.wide:not(.blog-layout){padding-left:max(24px,calc(340px - (100vw - 1120px) / 2))}
+}
 .article-layout{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}
 .article-main{
   min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
@@ -1296,6 +1304,85 @@ html[data-theme="dark"] .nav-pill{background:rgba(255,255,255,.08)}
   html.booting .page-title::after{animation-play-state:running}
 }
 
+/* ================= 音乐控制（导航 / 首页 / 关于） ================= */
+.kz-eq{display:flex;align-items:flex-end;justify-content:center;gap:2.5px;height:15px;flex-shrink:0}
+.kz-eq i{display:block;width:2.5px;border-radius:2px;background:linear-gradient(180deg,#e79ac6,#a06be0);height:35%;transform-origin:bottom center;opacity:.55;transform:scaleY(1)}
+.kz-eq i:nth-child(2){height:62%}
+.kz-eq i:nth-child(3){height:46%}
+.kz-eq i:nth-child(4){height:78%}
+.is-playing .kz-eq i{animation:kzEq 1.05s ease-in-out infinite;opacity:1}
+.is-playing .kz-eq i:nth-child(2){animation-delay:-.27s}
+.is-playing .kz-eq i:nth-child(3){animation-delay:-.54s}
+.is-playing .kz-eq i:nth-child(4){animation-delay:-.81s}
+@keyframes kzEq{0%,100%{transform:scaleY(.42)}50%{transform:scaleY(1)}}
+
+.music-btn{position:relative;color:#a8477f}
+.music-btn::before{
+  content:"";position:absolute;width:26px;height:26px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(184,97,184,.18);
+  background:radial-gradient(circle,rgba(231,154,198,.10),transparent 70%);
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.music-btn.is-playing::before{
+  border-color:rgba(184,97,184,.38);
+  box-shadow:0 0 0 3px rgba(231,154,198,.08),0 0 12px rgba(184,97,184,.18);
+}
+html[data-theme="dark"] .music-btn::before{border-color:rgba(240,163,207,.18)}
+html[data-theme="dark"] .music-btn.is-playing::before{border-color:rgba(240,163,207,.4);box-shadow:0 0 12px rgba(240,163,207,.2)}
+.music-btn:hover{background:rgba(209,120,171,.12);color:#b861b8}
+html[data-theme="dark"] .music-btn{color:#f0a3cf}
+html[data-theme="dark"] .music-btn:hover{background:rgba(232,168,204,.12)}
+.music-tip{
+  position:absolute;top:calc(100% + 9px);right:-6px;min-width:170px;max-width:260px;padding:7px 10px;
+  border-radius:10px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 12px 28px rgba(100,60,110,.18);font-size:11px;line-height:1.5;color:#5f4a66;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(-4px);
+  pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:90;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+html[data-theme="dark"] .music-tip{background:rgba(30,22,40,.94);border-color:rgba(255,255,255,.14);color:#e8d9ee;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.music-btn:hover .music-tip,.music-btn:focus-visible .music-tip{opacity:1;transform:none}
+@media(max-width:600px){.music-tip{display:none}}
+
+.hero-music{
+  display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:8px 12px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--card-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  max-width:min(430px,100%);text-align:left;transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.hero-music:hover{background:var(--glass-strong);transform:translateY(-1px)}
+.hero-music .kz-eq{height:17px}
+.hero-music-text{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.hero-music-kicker{font-size:9px;letter-spacing:.16em;color:var(--text-faint)}
+.hero-music-title{font-size:12.5px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:270px}
+.hero-music-state{font-size:10px;color:#a8477f;border-left:1px solid var(--line);padding-left:10px;flex-shrink:0}
+html[data-theme="dark"] .hero-music-state{color:#f0a3cf}
+.hero-music.is-playing .hero-music-state{color:#b861b8}
+
+.music-panel{grid-column:1/-1}
+.music-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.music-now{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line-soft);max-width:100%}
+.music-now .kz-eq{height:13px}
+.music-now-title{font-size:12px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.music-mini-btn{
+  height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.45);
+  font-size:11px;color:var(--text-sub);transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.music-mini-btn:hover{background:rgba(209,120,171,.12);color:#a8477f;border-color:rgba(209,120,171,.28)}
+html[data-theme="dark"] .music-mini-btn{background:rgba(255,255,255,.06)}
+.shortcut-grid{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:14px}
+.shortcut-grid span{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sub)}
+.shortcut-grid kbd{
+  font-family:inherit;font-size:10.5px;min-width:20px;text-align:center;border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:5px;padding:1px 5px;background:rgba(255,255,255,.5);color:var(--text-sub);line-height:1.5;
+}
+html[data-theme="dark"] .shortcut-grid kbd{background:rgba(255,255,255,.06)}
+.music-about-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+@media(prefers-reduced-motion:reduce){
+  .kz-eq i{animation:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -1341,6 +1428,10 @@ html[data-theme="dark"] .nav-pill{background:rgba(255,255,255,.08)}
       </button>
       <button class="icon-btn" id="searchBtn" aria-label="搜索（Ctrl+K）" title="搜索 Ctrl+K">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn music-btn" id="musicBtn" type="button" data-kz-music-play aria-label="播放背景音乐" aria-pressed="false">
+        <span class="kz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="music-tip" id="musicTip">音乐加载中…</span>
       </button>
       <button class="icon-btn" id="themeBtn" aria-label="切换深浅色" title="切换深浅色">
         <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -1400,7 +1491,7 @@ html[data-theme="dark"] .nav-pill{background:rgba(255,255,255,.08)}
     <a href="#/about">联系我</a>
     <a href="https://github.com/kzuau" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <div class="footer-copy">© <span id="year"></span> 鱿鱼炖墨汁 · 一个写故事的普通人</div>
+  <div class="footer-copy">© <span id="year"></span> 鱿鱼炖墨汁 · 一个写故事的普通人 · 站内常驻背景音乐</div>
 </footer>
 
 <script>
@@ -1409,7 +1500,7 @@ const AUTHOR = {
   name: '鱿鱼炖墨汁',
   aka: 'KZUAU',
   tagline: '一个写故事的普通人',
-  bio: '写小说，也写生活。这里记录码字进度、日常碎片，以及那些无意义却有意义的小事。',
+  bio: '写小说，也写生活。多数时间在连载，偶尔折腾小工具。这里放着码字进度、读书与日常碎片，还有一台常驻的背景音乐播放器。',
   github: 'https://github.com/kzuau',
   qq: '1218865314',
   wechat: 'dunlegeyouyu',
@@ -1430,7 +1521,10 @@ const POSTS = [
         <li><strong>博客</strong>：写作进度、生活记录与随笔感想</li>
         <li><strong>笔记</strong>：平时积累的短文与备忘</li>
         <li><strong>项目</strong>：自己动手做过的小工具与页面</li>
+        <li><strong>音乐播放器</strong>：左下角常驻，可搜歌、收藏、只看收藏，也能用键盘控制，右侧箭头可收起</li>
       </ul>
+      <h2>🎧 关于背景音乐</h2>
+      <p>歌单来自网易云热歌榜，进入站点后点一下左下角播放器即可开始。按 <strong>Space</strong> 播放或暂停，<strong>← / →</strong> 切歌，<strong>M</strong> 静音，<strong>L</strong> 收藏当前歌曲。</p>
       <h2>🎯 一点说明</h2>
       <p>内容以个人记录为主，排版尽量简单干净。如果想联系我，可以通过页面上的 QQ 或微信找到我。</p>
       <blockquote>保持热爱，持续连载。</blockquote>`
@@ -1775,11 +1869,19 @@ const routes = {
       </span>
       <div class="hero-name">${AUTHOR.name}</div>
       <h1>一个写故事的普通人</h1>
-      <p class="hero-sub">关于码字、生活，以及那些无意义却有意义的小事。</p>
+      <p class="hero-sub">写小说，也写生活。这里放着连载进度、日常碎片，和一个常驻的背景音乐播放器。</p>
       <div class="actions">
         <a class="btn btn-primary" href="#/blog">博客</a>
         <a class="btn btn-secondary" href="${AUTHOR.github}" target="_blank" rel="noopener">Github <span>→</span></a>
       </div>
+      <button class="hero-music" type="button" data-kz-music-play aria-label="播放或暂停背景音乐" aria-pressed="false">
+        <span class="kz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="hero-music-text">
+          <span class="hero-music-kicker">背景音乐</span>
+          <span class="hero-music-title" data-kz-music-label>音乐加载中…</span>
+        </span>
+        <span class="hero-music-state" data-kz-music-state>播放</span>
+      </button>
     </section>`;
   },
 
@@ -2046,7 +2148,7 @@ const routes = {
 
   /* ---- 关于 ---- */
   about(){
-    return `<div class="container">
+    return `<div class="container about-container">
       <div class="page-head">
         <div class="page-eyebrow">About</div>
       </div>
@@ -2061,15 +2163,39 @@ const routes = {
       <div class="about-grid">
         <section class="panel glass">
           <h2>关于本站</h2>
-          <p>这里记录我的写作进度、技术学习、项目经验和生活感悟，持续更新中。欢迎去<a href="#/blog" style="color:var(--link)">博客</a>看看。</p>
+          <p>这是一个长期维护的个人站点：小说连载进度、读书与生活碎片、折腾过的小工具，都会慢慢放在这里。页面是单文件静态站，改起来轻，写起来也自在。可以去<a href="#/blog" style="color:var(--link)">博客</a>看看最近在写什么。</p>
         </section>
         <section class="panel glass">
           <h2>技术栈</h2>
           <ul>
             <li>HTML / CSS / JavaScript — 页面构建与交互</li>
-            <li>原生样式 — 简洁干净的界面设计</li>
+            <li>原生样式 — 玻璃质感、亮暗主题与动效</li>
+            <li>Web Audio / Shadow DOM — 常驻音乐播放器</li>
+            <li>Media Session — 系统媒体控制与锁屏信息</li>
             <li>静态托管 — GitHub Pages</li>
           </ul>
+        </section>
+        <section class="panel glass music-panel">
+          <div class="music-panel-head">
+            <h2 style="margin:0">音乐与快捷键</h2>
+            <div class="music-now">
+              <span class="kz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="music-now-title" data-kz-music-label>音乐加载中…</span>
+              <button class="music-mini-btn" type="button" data-kz-music-play aria-label="播放或暂停背景音乐"><span data-kz-music-toggle-text>播放</span></button>
+            </div>
+          </div>
+          <p>左下角是一台常驻的网页播放器，歌单来自网易云热歌榜。打开站点后点一下播放器即可开始；歌单支持搜索、收藏和只看收藏，切歌与暂停也会同步到系统媒体控制（支持的浏览器）。点播放器右缘的箭头可以收起，收起后点左侧把手即可重新展开。</p>
+          <div class="shortcut-grid">
+            <span><kbd>Space</kbd> 播放 / 暂停</span>
+            <span><kbd>←</kbd><kbd>→</kbd> 上一首 / 下一首</span>
+            <span><kbd>M</kbd> 静音</span>
+            <span><kbd>L</kbd> 收藏当前歌曲</span>
+          </div>
+          <div class="music-about-actions">
+            <button class="music-mini-btn" type="button" data-kz-music-fav aria-pressed="false"><span data-kz-music-fav-icon>♡</span> <span data-kz-music-fav-text>收藏当前歌曲</span></button>
+            <button class="music-mini-btn" type="button" data-kz-player-expand>展开播放器</button>
+            <a class="music-mini-btn" href="#/post/welcome" style="display:inline-flex;align-items:center;text-decoration:none">播放器说明</a>
+          </div>
         </section>
       </div>
       <h2 class="block-title">找到我</h2>
@@ -2546,11 +2672,18 @@ $('#year').textContent = new Date().getFullYear();
   }
   function onGesture(e){
     if(!armed) return;
+    if(sessionStorage.getItem(KEY)){ armed = false; document.removeEventListener('pointerdown', onGesture, true); document.removeEventListener('keydown', onGesture, true); return; }
+    const path = e.composedPath ? e.composedPath() : [];
+    /* 音乐控件与音乐快捷键自行处理，不在这里抢占首次手势 */
+    const isMusicControl = path.some(function(n){
+      return n && n.closest && (n.closest('[data-kz-music-play]') || n.closest('[data-kz-music-fav]') || n.closest('[data-kz-player-expand]'));
+    });
+    const isMusicKey = e.type === 'keydown' && ['Space','ArrowLeft','ArrowRight','KeyM','KeyL'].indexOf(e.code) !== -1;
+    if(isMusicControl || isMusicKey) return;
     armed = false;
     sessionStorage.setItem(KEY, '1');
     document.removeEventListener('pointerdown', onGesture, true);
     document.removeEventListener('keydown', onGesture, true);
-    const path = e.composedPath ? e.composedPath() : [];
     if(path.some(function(n){ return n && n.tagName === 'XF-MUSIC-PLAYER'; })) return;
     start(0);
   }
@@ -2574,5 +2707,706 @@ router();
 <script src="https://player.xfyun.club/js/music-player/music-player.min.js"></script>
 <script src="https://player.xfyun.club/js/music-player/plugin/sakura/sakura.min.js"></script>
 <!-- playlist 与 audioProvider 等复杂配置请使用 JavaScript、ESM、Vue 或 React 引入方式。 -->
+
+<!-- 播放器皮肤：只向播放器自身的影子 DOM 注入样式，不改动远程脚本 -->
+<script type="text/plain" id="kz-player-skin-css">
+.music-player-box{
+  --theme-color:#b861b8 !important;
+  background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,246,252,.88) 46%,rgba(247,240,255,.92)) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(1.45);
+  backdrop-filter:blur(26px) saturate(1.45);
+  border-radius:0 26px 26px 0 !important;
+  box-shadow:0 20px 52px rgba(96,54,96,.22),0 2px 10px rgba(96,54,96,.08),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.music-player-box::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:30;
+  border:1px solid rgba(255,255,255,.9);border-left:0;
+}
+.music-player-box::after{
+  content:"";position:absolute;left:-50px;top:-70px;width:240px;height:240px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(231,154,198,.28),rgba(176,111,216,.10) 48%,transparent 70%);
+}
+.music-player-box .control-box{
+  background:transparent !important;box-shadow:none !important;position:relative;overflow:hidden;
+  border-radius:0 26px 0 0;
+}
+.music-player-box .song-list-control{background:transparent !important;border-radius:0 0 26px 0;box-shadow:none !important}
+.song-list-control::after{background:linear-gradient(rgba(250,244,255,0),rgba(250,244,255,.96)) !important}
+.song-list-control{position:relative}
+.kz-list-tools{
+  position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:6px;
+  padding:7px 8px;margin:0 0 2px;
+  background:linear-gradient(180deg,rgba(255,250,253,.97),rgba(255,246,252,.9));
+  border-bottom:1px solid rgba(184,120,170,.16);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.song-list-control > .kz-list-tools{padding:7px 8px !important;height:auto !important;min-height:39px;box-sizing:border-box;margin:0 0 2px !important}
+.song-list-control > .kz-list-tools .kz-list-search{padding:0 9px !important;height:25px !important;box-sizing:border-box}
+.song-list-control > .kz-list-tools .kz-list-btn{box-sizing:border-box}
+.kz-list-search{
+  flex:1;min-width:0;height:24px;border:1px solid rgba(184,120,170,.18);border-radius:999px;
+  background:rgba(255,255,255,.68);padding:0 9px;font-size:11px;color:#4a3652;outline:none;
+  font-family:inherit;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.kz-list-search::placeholder{color:#b39aae}
+.kz-list-search:focus{border-color:rgba(184,97,184,.55);box-shadow:0 0 0 2px rgba(184,97,184,.12);background:rgba(255,255,255,.92)}
+.kz-list-btn{
+  width:24px;height:24px;flex:0 0 24px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(184,120,170,.18);border-radius:50%;background:rgba(255,255,255,.6);
+  color:#8c6f90;font-size:12px;line-height:1;cursor:pointer;padding:0;
+  transition:color .18s,background .18s,border-color .18s,transform .18s,box-shadow .18s;
+}
+.kz-list-btn:hover{color:#b861b8;background:#fff;border-color:rgba(184,97,184,.35);transform:translateY(-1px)}
+.kz-list-btn.on{background:linear-gradient(140deg,#eaa5cf,#b06fd8);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(178,105,190,.3)}
+.kz-list-btn svg{width:12px;height:12px;display:block}
+.kz-fav{
+  position:absolute;right:5px;top:5px;width:20px;height:20px;padding:0;display:flex;align-items:center;justify-content:center;
+  border:0;background:transparent;color:#bf6fd0;font-size:14px;line-height:1;cursor:pointer;z-index:4;
+  border-radius:50%;transition:color .18s,transform .18s,background .18s;
+}
+.kz-fav:hover{color:#d1487f;background:rgba(209,72,127,.09);transform:scale(1.12)}
+.kz-fav.on{color:#d1487f}
+.song-item{position:relative}
+.song-item .song-title{padding-right:20px}
+.kz-list-empty{display:none;padding:22px 10px;text-align:center;font-size:11.5px;color:#a58fa8;line-height:1.7}
+.kz-list-empty.show{display:block}
+.control-box::after{
+  content:"";position:absolute;top:-60%;left:-70%;width:50%;height:220%;pointer-events:none;mix-blend-mode:soft-light;opacity:.75;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);
+  transform:rotate(14deg);animation:kzSheen 8s ease-in-out infinite;
+}
+@keyframes kzSheen{0%,55%{transform:translateX(-40%) rotate(14deg)}80%,100%{transform:translateX(430%) rotate(14deg)}}
+.left-music-control-box::before{
+  content:"";position:absolute;left:-7px;top:12px;width:108px;height:108px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(231,154,198,.5),rgba(176,111,216,.26) 46%,transparent 70%);
+  filter:blur(8px);animation:kzHalo 4.8s ease-in-out infinite;
+}
+@keyframes kzHalo{0%,100%{transform:scale(.94);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+.music-cover-box{
+  border:1px solid rgba(255,255,255,.95) !important;
+  box-shadow:0 8px 24px rgba(160,90,140,.32),0 0 0 2px rgba(255,255,255,.35),0 0 28px rgba(210,135,190,.4) !important;
+}
+.song-name{color:#3f2c46 !important;font-weight:700 !important;letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.singer{color:#866f8c !important}
+.basic-control-btn{color:#7a5f86 !important;border-radius:50%;transition:transform .22s,color .22s,background .22s}
+.previous-song .iconfont,.next-song .iconfont{color:#7a5f86 !important}
+.previous-song:hover,.next-song:hover{background:rgba(255,255,255,.75) !important;color:#b861b8 !important;transform:scale(1.08)}
+.previous-song:hover .iconfont,.next-song:hover .iconfont{color:#b861b8 !important}
+.play-control-btn{
+  background:linear-gradient(140deg,#eaa5cf,#b06fd8 58%,#8f6fe0) !important;color:#fff !important;
+  box-shadow:0 6px 18px rgba(178,105,190,.45),0 0 0 2px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.65);
+  display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;padding:0 !important;
+}
+.play-control-btn .iconfont{
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  width:100% !important;height:100% !important;line-height:32px !important;text-align:center !important;
+  color:#fff !important;-webkit-text-fill-color:#fff !important;opacity:1 !important;font-size:17px !important;text-shadow:0 1px 2px rgba(90,40,90,.25)
+}
+.play-control-btn:hover{transform:scale(1.1);box-shadow:0 9px 24px rgba(178,105,190,.55),0 0 0 4px rgba(255,255,255,.7)}
+.play-control-btn::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(209,120,171,.55);opacity:0;pointer-events:none}
+.music-player-box:has(.play-control-btn .pause.show) .play-control-btn::before{animation:kzPlayPulse 2.2s ease-out infinite}
+@keyframes kzPlayPulse{0%{opacity:.7;transform:scale(.9)}70%,100%{opacity:0;transform:scale(1.55)}}
+.song-item{border-radius:14px !important;transition:background .25s,transform .22s,box-shadow .25s}
+.song-item:hover{background:rgba(255,255,255,.7) !important;transform:translateX(2px);box-shadow:0 6px 16px rgba(120,70,120,.08)}
+.song-item.active{box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 4px 14px rgba(194,105,156,.12)}
+.song-item.active::before{
+  inset:0 !important;border-radius:14px !important;z-index:-1 !important;
+  background:linear-gradient(90deg,rgba(255,214,236,.95),rgba(240,228,255,.78) 62%,rgba(255,255,255,.45)) !important;
+}
+.song-item.active::after{
+  content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,#e79ac6,#a06be0);box-shadow:0 0 10px rgba(194,105,156,.6);
+}
+.song-item.active .song-name{color:#8f3f74 !important;font-weight:600}
+.song-list-img{border:1px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(140,90,130,.18)}
+.song-item.active .song-list-img{box-shadow:0 0 0 2px rgba(209,120,171,.5),0 4px 12px rgba(194,105,156,.3)}
+.song-item .song-name{color:#40304a !important}
+.song-item .song-author{color:#85708c !important}
+.song-item .song-time{color:#9c87a3 !important}
+.vol-progress{background:linear-gradient(180deg,#e79ac6,#a06be0) !important;box-shadow:0 0 10px rgba(194,105,156,.5)}
+.volume-toggle-btn,.lyric-switch .slider{color:#7a5f86 !important}
+.lyric-switch .slider{background:rgba(194,105,156,.28) !important}
+.total-audio-progress{background:rgba(120,92,130,.18) !important;border-radius:5px}
+.buffer-progress-bar{background:rgba(194,105,156,.24) !important}
+.audio-progress{background:linear-gradient(90deg,#e79ac6,#a06be0) !important;box-shadow:0 0 8px rgba(194,105,156,.5)}
+.audio-progress::after{
+  content:"";position:absolute;right:-3px;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%);
+  background:#fff;box-shadow:0 0 0 2px #d178ab,0 0 10px rgba(209,120,171,.9);
+}
+.current-playback-time,.total-playback-time{color:#866f8c !important;font-variant-numeric:tabular-nums}
+.musical-notes-item{color:#d98ab8 !important;text-shadow:0 0 10px rgba(217,138,184,.45)}
+.volume-percent{color:#9a7fa0 !important}
+.player-play-mode-btn-control,.playlist-btn{color:#7a5f86 !important}
+.switching-btn{
+  z-index:50 !important;pointer-events:auto !important;cursor:pointer;
+  background:linear-gradient(180deg,#fbe3f1,#e9c9f7) !important;
+  border:1px solid rgba(255,255,255,.95);border-left:0;
+  border-radius:0 15px 15px 0 !important;
+  box-shadow:7px 0 20px rgba(150,90,140,.2);
+  color:#9a3f79 !important;
+}
+.switching-btn:hover{background:linear-gradient(180deg,#ffeaf6,#f0d6fb) !important;box-shadow:10px 0 26px rgba(194,105,156,.3);color:#b861b8 !important}
+.switching-btn .iconfont{
+  color:#8f3a70 !important;font-size:20px !important;font-weight:600;
+  text-shadow:0 1px 2px rgba(255,255,255,.45);
+}
+.song-list-control::-webkit-scrollbar{width:4px}
+.song-list-control::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#e79ac6,#a06be0);border-radius:4px}
+.song-list-control::-webkit-scrollbar-track{background:transparent}
+.lyrics-control-box{background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,240,248,.66)) !important;border-top:1px solid rgba(255,255,255,.7);box-shadow:0 -6px 18px rgba(120,70,120,.08)}
+.lyric-item{color:#9a7fa0 !important}
+.lyric-item.active{color:#a8477f !important;text-shadow:0 0 12px rgba(209,120,171,.4)}
+xf-audio-waveform{filter:sepia(.9) hue-rotate(255deg) saturate(1.9) brightness(1.05);opacity:.68 !important}
+
+/* 入场 */
+:host-context(html:not(.booting)) .music-player-box{animation:kzPlayerIn .75s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes kzPlayerIn{from{opacity:0;scale:.985;filter:blur(5px)}to{opacity:1;scale:1;filter:blur(0)}}
+
+/* 深色 */
+:host-context(html[data-theme="dark"]) .music-player-box{
+  background:linear-gradient(160deg,rgba(41,31,51,.95),rgba(31,23,41,.91) 48%,rgba(44,33,55,.95)) !important;
+  box-shadow:0 22px 56px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+:host-context(html[data-theme="dark"]) .music-player-box::before{border-color:rgba(255,255,255,.14)}
+:host-context(html[data-theme="dark"]) .music-player-box::after{background:radial-gradient(circle,rgba(209,120,171,.22),rgba(140,90,200,.1) 48%,transparent 70%)}
+:host-context(html[data-theme="dark"]) .music-cover-box{box-shadow:0 0 0 1px rgba(255,255,255,.28),0 8px 22px rgba(90,50,110,.55),0 0 26px rgba(232,168,204,.26) !important}
+:host-context(html[data-theme="dark"]) xf-audio-waveform{opacity:.45 !important}
+:host-context(html[data-theme="dark"]) .song-name{color:#f6edfa !important;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+:host-context(html[data-theme="dark"]) .singer{color:#c3b0cc !important}
+:host-context(html[data-theme="dark"]) .basic-control-btn{color:#c9b6d6 !important}
+:host-context(html[data-theme="dark"]) .play-control-btn{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 1px rgba(232,168,204,.4),0 0 22px rgba(232,168,204,.3),inset 0 1px 0 rgba(255,255,255,.35) !important}
+:host-context(html[data-theme="dark"]) .play-control-btn:hover{box-shadow:0 9px 26px rgba(0,0,0,.5),0 0 0 1px rgba(232,168,204,.55),0 0 30px rgba(232,168,204,.45) !important}
+:host-context(html[data-theme="dark"]) .previous-song .iconfont,
+:host-context(html[data-theme="dark"]) .next-song .iconfont{color:#c9b6d6 !important}
+:host-context(html[data-theme="dark"]) .song-list-control::after{background:linear-gradient(rgba(44,33,55,0),rgba(44,33,55,.97)) !important}
+:host-context(html[data-theme="dark"]) .previous-song:hover,
+:host-context(html[data-theme="dark"]) .next-song:hover{background:rgba(255,255,255,.1) !important;color:#f0a3cf !important}
+:host-context(html[data-theme="dark"]) .song-item:hover{background:rgba(255,255,255,.08) !important;box-shadow:none}
+:host-context(html[data-theme="dark"]) .song-item.active{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.18)}
+:host-context(html[data-theme="dark"]) .song-item.active::before{
+  background:linear-gradient(90deg,rgba(209,120,171,.28),rgba(160,107,224,.18) 62%,rgba(255,255,255,.03)) !important;
+}
+:host-context(html[data-theme="dark"]) .song-item.active .song-name{color:#f5b3d6 !important}
+:host-context(html[data-theme="dark"]) .song-item .song-name{color:#eadff2 !important}
+:host-context(html[data-theme="dark"]) .song-item .song-author{color:#a893b3 !important}
+:host-context(html[data-theme="dark"]) .song-item .song-time{color:#8f7b9d !important}
+:host-context(html[data-theme="dark"]) .volume-toggle-btn,
+:host-context(html[data-theme="dark"]) .lyric-switch .slider{color:#c3b0cc !important}
+:host-context(html[data-theme="dark"]) .total-audio-progress{background:rgba(255,255,255,.14) !important}
+:host-context(html[data-theme="dark"]) .current-playback-time,
+:host-context(html[data-theme="dark"]) .total-playback-time{color:#b7a4c2 !important}
+:host-context(html[data-theme="dark"]) .musical-notes-item{color:#e8a8cc !important}
+:host-context(html[data-theme="dark"]) .volume-percent{color:#b7a4c2 !important}
+:host-context(html[data-theme="dark"]) .player-play-mode-btn-control,
+:host-context(html[data-theme="dark"]) .playlist-btn{color:#c9b6d6 !important}
+:host-context(html[data-theme="dark"]) .switching-btn{
+  background:linear-gradient(180deg,rgba(64,47,77,.96),rgba(47,34,60,.92)) !important;
+  border-color:rgba(255,255,255,.16);color:#f0a3cf !important;
+  box-shadow:7px 0 22px rgba(0,0,0,.35);
+}
+:host-context(html[data-theme="dark"]) .switching-btn:hover{background:linear-gradient(180deg,rgba(76,55,90,.98),rgba(55,40,70,.95)) !important;color:#ffc0e0 !important}
+:host-context(html[data-theme="dark"]) .switching-btn .iconfont{
+  color:#ffc0e0 !important;text-shadow:0 0 8px rgba(232,168,204,.4);
+}
+:host-context(html[data-theme="dark"]) .lyrics-control-box{
+  background:linear-gradient(90deg,rgba(31,23,41,.85),rgba(41,30,52,.72)) !important;
+  border-top-color:rgba(255,255,255,.1);
+  box-shadow:0 -6px 18px rgba(0,0,0,.2);
+}
+:host-context(html[data-theme="dark"]) .lyric-item{color:#a08cab !important}
+:host-context(html[data-theme="dark"]) .lyric-item.active{color:#f0a3cf !important}
+:host-context(html[data-theme="dark"]) .kz-list-tools{
+  background:linear-gradient(180deg,rgba(44,33,55,.97),rgba(40,30,50,.92));
+  border-bottom-color:rgba(255,255,255,.1);
+}
+:host-context(html[data-theme="dark"]) .kz-list-search{
+  background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#eadff2;
+}
+:host-context(html[data-theme="dark"]) .kz-list-search::placeholder{color:#8f7a99}
+:host-context(html[data-theme="dark"]) .kz-list-search:focus{background:rgba(255,255,255,.1);border-color:rgba(240,163,207,.5);box-shadow:0 0 0 2px rgba(240,163,207,.12)}
+:host-context(html[data-theme="dark"]) .kz-list-btn{
+  background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#c9b6d6;
+}
+:host-context(html[data-theme="dark"]) .kz-list-btn:hover{background:rgba(255,255,255,.12);color:#ffc0e0;border-color:rgba(240,163,207,.4)}
+:host-context(html[data-theme="dark"]) .kz-list-btn.on{
+  background:linear-gradient(140deg,#d98cc0,#9c63c9);color:#fff;border-color:transparent;
+  box-shadow:0 3px 12px rgba(0,0,0,.3);
+}
+:host-context(html[data-theme="dark"]) .kz-fav{color:#d9a6e6}
+:host-context(html[data-theme="dark"]) .kz-fav:hover{color:#ff9fce;background:rgba(255,159,206,.1)}
+:host-context(html[data-theme="dark"]) .kz-fav.on{color:#ff9fce}
+:host-context(html[data-theme="dark"]) .kz-list-empty{color:#9b86a7}
+
+@media (prefers-reduced-motion:reduce){
+  .control-box::after,.left-music-control-box::before,.play-control-btn::before,
+  :host-context(html:not(.booting)) .music-player-box{animation:none !important}
+}
+
+</script>
+<script>
+(function(){
+  var src = document.getElementById('kz-player-skin-css');
+  if(!src) return;
+  var CSS = src.textContent;
+  var ATTR = 'data-kz-skin';
+  function roots(){
+    var p = document.querySelector('xf-music-player');
+    if(!p || !p.shadowRoot) return [];
+    var out = [p.shadowRoot];
+    var box = p.shadowRoot.querySelector('music-player-box');
+    if(box && box.shadowRoot) out.push(box.shadowRoot);
+    return out;
+  }
+  function paint(){
+    roots().forEach(function(root){
+      var s = root.querySelector('style[' + ATTR + ']');
+      if(!s){
+        s = document.createElement('style');
+        s.setAttribute(ATTR, '1');
+        root.appendChild(s);
+      }
+      if(s.textContent !== CSS) s.textContent = CSS;
+    });
+  }
+  var n = 0;
+  (function wait(){
+    paint();
+    if(++n < 80) setTimeout(wait, 250);
+  })();
+  setInterval(paint, 1500);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) paint(); });
+})();
+</script>
+<script>
+/* 音乐控制桥：导航栏、首页、关于页、快捷键、系统媒体控制、歌单搜索与收藏 */
+(function(){
+  'use strict';
+
+  var FAV_KEY = 'kz-music-favs';
+  var favs = new Set();
+  try{
+    var saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    if(Array.isArray(saved)) saved.forEach(function(k){ if(typeof k === 'string') favs.add(k); });
+  }catch(e){}
+  var favOnly = false;
+  var query = '';
+  var mediaReady = false;
+  var mediaKey = '';
+  var lastKey = '';
+
+  function host(){ return document.querySelector('xf-music-player'); }
+  function boxHost(){
+    var p = host();
+    return p && p.shadowRoot ? p.shadowRoot.querySelector('music-player-box') : null;
+  }
+  function boxRoot(){
+    var b = boxHost();
+    return b && b.shadowRoot ? b.shadowRoot : null;
+  }
+  function text(el){ return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function click(el){ if(el && typeof el.click === 'function'){ el.click(); return true; } return false; }
+  function say(msg){ try{ toast(msg); }catch(e){} }
+
+  function readState(){
+    var r = boxRoot();
+    if(!r) return null;
+    var nameEl = r.querySelector('.right-player-control-box .song-name') ||
+                 r.querySelector('.control-box .song-name') ||
+                 r.querySelector('.song-name');
+    var singerEl = r.querySelector('.right-player-control-box .singer') ||
+                   r.querySelector('.control-box .singer') ||
+                   r.querySelector('.singer');
+    var playBtn = r.querySelector('.play-control-btn');
+    var playing = !!(playBtn && playBtn.querySelector('.pause.show'));
+    var cover = '';
+    var coverEl = r.querySelector('.left-music-control-box .song-cover') ||
+                  r.querySelector('.left-music-control-box .music-cover-box') ||
+                  r.querySelector('.music-cover-box');
+    if(coverEl){
+      var bg = '';
+      try{ bg = getComputedStyle(coverEl).backgroundImage || ''; }catch(e){}
+      var m = bg.match(/url\(["']?(.*?)["']?\)/);
+      if(m && m[1]) cover = m[1];
+    }
+    if(!cover){
+      var img = r.querySelector('.left-music-control-box img') || r.querySelector('.control-box img');
+      if(img && img.src) cover = img.src;
+    }
+    return {
+      title: text(nameEl),
+      artist: text(singerEl),
+      playing: playing,
+      cover: cover
+    };
+  }
+
+  function toggle(){ var r = boxRoot(); if(r) click(r.querySelector('.play-control-btn')); setTimeout(function(){ sync(true); }, 180); }
+  function prev(){ var r = boxRoot(); if(r) click(r.querySelector('.previous-song')); setTimeout(function(){ sync(true); }, 180); }
+  function next(){ var r = boxRoot(); if(r) click(r.querySelector('.next-song')); setTimeout(function(){ sync(true); }, 180); }
+  function mute(){ var r = boxRoot(); if(r) click(r.querySelector('.volume-toggle-btn')); }
+
+  function expand(){
+    var r = boxRoot();
+    var inner = r ? r.querySelector('.music-player-box') : null;
+    if(!inner){ say('播放器还在加载'); return; }
+    var rect = inner.getBoundingClientRect();
+    if(rect.left < -20){
+      click(r.querySelector('.switching-btn'));
+      say('已展开播放器');
+    }else{
+      say('播放器已经展开了');
+    }
+  }
+
+  function setupMedia(){
+    if(mediaReady || !('mediaSession' in navigator)) return;
+    mediaReady = true;
+    var ms = navigator.mediaSession;
+    function safe(action, fn){
+      try{ ms.setActionHandler(action, fn); }catch(e){}
+    }
+    safe('play', function(){ var s = readState(); if(s && !s.playing) toggle(); });
+    safe('pause', function(){ var s = readState(); if(s && s.playing) toggle(); });
+    safe('previoustrack', prev);
+    safe('nexttrack', next);
+    safe('stop', function(){ var s = readState(); if(s && s.playing) toggle(); });
+  }
+
+  function updateMedia(s){
+    if(!('mediaSession' in navigator)) return;
+    var key = s.title + '|' + s.artist + '|' + s.cover;
+    if(key !== mediaKey){
+      mediaKey = key;
+      if(window.MediaMetadata){
+        try{
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: s.title || '背景音乐',
+            artist: s.artist || 'KZUAU',
+            album: 'KZUAU · 音乐',
+            artwork: s.cover ? [{ src: s.cover, sizes: '512x512', type: 'image/jpeg' }] : []
+          });
+        }catch(e){}
+      }
+    }
+    try{ navigator.mediaSession.playbackState = s.playing ? 'playing' : 'paused'; }catch(e){}
+  }
+
+  function sync(force){
+    var s = readState();
+    if(!s) return;
+    var r = boxRoot();
+    var inner = r ? r.querySelector('.music-player-box') : null;
+    var open = !!(inner && inner.getBoundingClientRect().x > -20);
+    document.body.classList.toggle('kz-player-open', open);
+    var switchBtn = r ? r.querySelector('.switching-btn') : null;
+    if(switchBtn){
+      var switchLabel = open ? '收起播放器' : '展开播放器';
+      if(switchBtn.title !== switchLabel) switchBtn.title = switchLabel;
+      if(switchBtn.getAttribute('aria-label') !== switchLabel) switchBtn.setAttribute('aria-label', switchLabel);
+      switchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    var key = s.title + '|' + s.artist + '|' + (s.playing ? '1' : '0') + '|' + s.cover;
+    if(!force && key === lastKey) return;
+    lastKey = key;
+
+    var label = s.title ? (s.title + (s.artist ? ' · ' + s.artist : '')) : '音乐加载中…';
+    document.querySelectorAll('[data-kz-music-play]').forEach(function(btn){
+      btn.classList.toggle('is-playing', s.playing);
+      btn.setAttribute('aria-pressed', s.playing ? 'true' : 'false');
+      btn.setAttribute('aria-label', s.playing ? '暂停背景音乐' : '播放背景音乐');
+    });
+    document.querySelectorAll('[data-kz-music-label]').forEach(function(el){ el.textContent = label; });
+    document.querySelectorAll('[data-kz-music-state]').forEach(function(el){ el.textContent = s.playing ? '暂停' : '播放'; });
+    document.querySelectorAll('[data-kz-music-toggle-text]').forEach(function(el){ el.textContent = s.playing ? '暂停' : '播放'; });
+    document.querySelectorAll('.music-now,.music-panel').forEach(function(el){ el.classList.toggle('is-playing', s.playing); });
+    var tip = document.getElementById('musicTip');
+    if(tip) tip.textContent = label;
+
+    var favOn = !!s.title && favs.has(s.title + ' · ' + s.artist);
+    document.querySelectorAll('[data-kz-music-fav]').forEach(function(btn){
+      btn.classList.toggle('on', favOn);
+      btn.setAttribute('aria-pressed', favOn ? 'true' : 'false');
+      btn.setAttribute('aria-label', favOn ? '取消收藏当前歌曲' : '收藏当前歌曲');
+    });
+    document.querySelectorAll('[data-kz-music-fav-icon]').forEach(function(el){ el.textContent = favOn ? '♥' : '♡'; });
+    document.querySelectorAll('[data-kz-music-fav-text]').forEach(function(el){ el.textContent = favOn ? '取消收藏' : '收藏当前歌曲'; });
+
+    updateMedia(s);
+  }
+
+  /* ---------- 歌单搜索 / 收藏 / 回到当前 ---------- */
+  function keyOf(li){
+    var n = text(li.querySelector('.song-name'));
+    var a = text(li.querySelector('.song-author'));
+    return n + ' · ' + a;
+  }
+  function saveFavs(){
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favs))); }catch(e){}
+  }
+  function decorate(li){
+    var key = keyOf(li);
+    var b = li.querySelector('.kz-fav');
+    if(!b){
+      b = document.createElement('button');
+      b.type = 'button';
+      b.tabIndex = -1;
+      b.className = 'kz-fav';
+      b.setAttribute('aria-label', '收藏歌曲');
+      li.appendChild(b);
+    }
+    if(!b.__kzBound){
+      b.__kzBound = true;
+      b.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      b.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        var k = keyOf(li);
+        if(favs.has(k)) favs.delete(k); else favs.add(k);
+        saveFavs();
+        var on = favs.has(k);
+        b.classList.toggle('on', on);
+        b.textContent = on ? '♥' : '♡';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', on ? '取消收藏' : '收藏歌曲');
+        applyFilter();
+        say(on ? '已收藏：' + text(li.querySelector('.song-name')) : '已取消收藏');
+      });
+    }
+    var on = favs.has(key);
+    b.classList.toggle('on', on);
+    b.textContent = on ? '♥' : '♡';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? '取消收藏' : '收藏歌曲');
+  }
+
+  function applyFilter(){
+    var r = boxRoot();
+    if(!r) return;
+    var list = r.querySelector('.song-list-control');
+    if(!list) return;
+    var items = list.querySelectorAll('.song-item');
+    var shown = 0;
+    for(var i = 0; i < items.length; i++){
+      var li = items[i];
+      var title = text(li.querySelector('.song-name'));
+      var author = text(li.querySelector('.song-author'));
+      var okFav = !favOnly || favs.has(keyOf(li));
+      var okText = !query || (title + ' ' + author).toLowerCase().indexOf(query) !== -1;
+      var show = okFav && okText;
+      li.style.display = show ? '' : 'none';
+      if(show) shown++;
+    }
+    var empty = list.querySelector('.kz-list-empty');
+    if(empty){
+      empty.textContent = (favOnly && !query) ? '还没有收藏歌曲，点歌曲右上角的 ♡ 收藏' : '没有找到匹配的歌曲';
+      empty.classList.toggle('show', shown === 0);
+    }
+  }
+
+  function locate(){
+    var r = boxRoot();
+    if(!r) return;
+    var list = r.querySelector('.song-list-control');
+    if(!list) return;
+    var active = list.querySelector('.song-item.active');
+    if(!active){ say('还没有正在播放的歌曲'); return; }
+    if(active.style.display === 'none'){ say('当前歌曲被筛选隐藏了'); return; }
+    var lr = list.getBoundingClientRect();
+    var ar = active.getBoundingClientRect();
+    var top = list.scrollTop + (ar.top - lr.top) - list.clientHeight / 2 + ar.height / 2;
+    list.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  function createTools(list){
+    var tools = document.createElement('div');
+    tools.className = 'kz-list-tools';
+    tools.innerHTML =
+      '<input class="kz-list-search" type="search" placeholder="搜歌 / 歌手" aria-label="搜索歌单" autocomplete="off" spellcheck="false">' +
+      '<button class="kz-list-btn" type="button" data-kz-filter="fav" aria-label="只看收藏" aria-pressed="false" title="只看收藏">♡</button>' +
+      '<button class="kz-list-btn" type="button" data-kz-locate aria-label="回到当前播放" title="回到当前播放">◎</button>';
+    list.insertBefore(tools, list.firstChild);
+
+    var input = tools.querySelector('.kz-list-search');
+    input.addEventListener('input', function(){
+      query = input.value.trim().toLowerCase();
+      applyFilter();
+    });
+    input.addEventListener('keydown', function(e){
+      e.stopPropagation();
+      if(e.key === 'Escape'){
+        input.value = '';
+        query = '';
+        applyFilter();
+        input.blur();
+      }
+    });
+    input.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+
+    var filter = tools.querySelector('[data-kz-filter]');
+    filter.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    filter.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      favOnly = !favOnly;
+      filter.classList.toggle('on', favOnly);
+      filter.textContent = favOnly ? '♥' : '♡';
+      filter.title = favOnly ? '显示全部歌曲' : '只看收藏';
+      filter.setAttribute('aria-label', favOnly ? '显示全部歌曲' : '只看收藏');
+      filter.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+      applyFilter();
+    });
+
+    var loc = tools.querySelector('[data-kz-locate]');
+    loc.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    loc.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      locate();
+    });
+
+    var empty = document.createElement('div');
+    empty.className = 'kz-list-empty';
+    list.insertBefore(empty, tools.nextSibling);
+  }
+
+  function ensureList(){
+    var r = boxRoot();
+    if(!r) return;
+    var list = r.querySelector('.song-list-control');
+    if(!list) return;
+    var tools = list.querySelector('.kz-list-tools');
+    var created = false;
+    if(!tools){
+      createTools(list);
+      tools = list.querySelector('.kz-list-tools');
+      created = true;
+    }
+    if(!tools) return;
+    var input = tools.querySelector('.kz-list-search');
+    if(input && document.activeElement !== input && input.value !== query) input.value = query;
+    var filter = tools.querySelector('[data-kz-filter]');
+    if(filter){
+      filter.classList.toggle('on', favOnly);
+      filter.textContent = favOnly ? '♥' : '♡';
+      filter.title = favOnly ? '显示全部歌曲' : '只看收藏';
+      filter.setAttribute('aria-label', favOnly ? '显示全部歌曲' : '只看收藏');
+      filter.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+    }
+    var items = list.querySelectorAll('.song-item');
+    for(var i = 0; i < items.length; i++) decorate(items[i]);
+    if(created || favOnly || query) applyFilter();
+  }
+
+  function toggleFavoriteCurrent(){
+    var s = readState();
+    if(!s || !s.title){ say('播放器还没准备好'); return; }
+    var key = s.title + ' · ' + s.artist;
+    if(favs.has(key)) favs.delete(key); else favs.add(key);
+    saveFavs();
+    ensureList();
+    sync(true);
+    say(favs.has(key) ? '已收藏：' + s.title : '已取消收藏：' + s.title);
+  }
+
+  /* ---------- 交互绑定 ---------- */
+  document.addEventListener('pointerdown', function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('[data-kz-music-play],[data-kz-music-fav],[data-kz-player-expand]')){
+      e.stopPropagation();
+    }
+  }, true);
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    var playBtn = t.closest('[data-kz-music-play]');
+    if(playBtn){ e.preventDefault(); e.stopPropagation(); toggle(); try{ sessionStorage.setItem('kz-music-gesture','1'); }catch(err){} return; }
+    var favBtn = t.closest('[data-kz-music-fav]');
+    if(favBtn){ e.preventDefault(); e.stopPropagation(); toggleFavoriteCurrent(); return; }
+    var expBtn = t.closest('[data-kz-player-expand]');
+    if(expBtn){ e.preventDefault(); e.stopPropagation(); expand(); return; }
+  }, true);
+
+  document.addEventListener('keydown', function(e){
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    var path = e.composedPath ? e.composedPath() : [e.target];
+    var el = path[0];
+    var tag = (el && el.tagName) || '';
+    if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
+    var ae = document.activeElement;
+    if(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable)) return;
+    var mask = document.getElementById('searchMask');
+    if(mask && mask.classList.contains('open')) return;
+
+    if(e.code === 'Space'){
+      if(tag === 'BUTTON' || tag === 'A') return;
+      if(e.repeat) return;
+      e.preventDefault();
+      toggle();
+      return;
+    }
+    if(e.code === 'ArrowLeft' && !e.repeat){ e.preventDefault(); prev(); return; }
+    if(e.code === 'ArrowRight' && !e.repeat){ e.preventDefault(); next(); return; }
+    if(e.code === 'KeyM' && !e.repeat){ e.preventDefault(); mute(); return; }
+    if(e.code === 'KeyL' && !e.repeat){ e.preventDefault(); toggleFavoriteCurrent(); return; }
+    if(e.key === '?' && !e.repeat){
+      e.preventDefault();
+      say('Space 播放/暂停 · ←→ 切歌 · M 静音 · L 收藏');
+    }
+  });
+
+  window.addEventListener('hashchange', function(){
+    setTimeout(function(){ sync(true); ensureList(); }, 120);
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden){ sync(true); ensureList(); }
+  });
+
+  window.KZPlayer = {
+    toggle: toggle,
+    prev: prev,
+    next: next,
+    mute: mute,
+    expand: expand,
+    toggleFavoriteCurrent: toggleFavoriteCurrent,
+    state: readState,
+    sync: sync
+  };
+
+  var tries = 0;
+  (function wait(){
+    if(boxRoot()){
+      setupMedia();
+      ensureList();
+      sync(true);
+    }
+    if(++tries < 40) setTimeout(wait, 300);
+  })();
+  setInterval(function(){ sync(false); }, 800);
+  setInterval(function(){ ensureList(); }, 1200);
+
+  /* 小屏首次进入时收起播放器，只留侧边把手，避免挡住正文 */
+  function autoCollapse(tries){
+    if(!matchMedia('(max-width: 1280px)').matches) return;
+    if(sessionStorage.getItem('kz-player-mobile-collapsed') === '1') return;
+    var r = boxRoot();
+    var inner = r ? r.querySelector('.music-player-box') : null;
+    if(!inner || tries > 24){ if(tries <= 24) setTimeout(function(){ autoCollapse(tries + 1); }, 350); return; }
+    var rect = inner.getBoundingClientRect();
+    if(rect.width < 100){ if(tries <= 24) setTimeout(function(){ autoCollapse(tries + 1); }, 350); return; }
+    var ae = r.activeElement;
+    if(inner.matches(':hover') || (ae && ae !== r.body && ae !== r.documentElement)) return;
+    sessionStorage.setItem('kz-player-mobile-collapsed', '1');
+    if(rect.left < -20) return;
+    var btn = r.querySelector('.switching-btn');
+    if(btn) click(btn);
+  }
+  setTimeout(function(){ autoCollapse(0); }, 2200);
+  var rz;
+  window.addEventListener('resize', function(){
+    clearTimeout(rz);
+    rz = setTimeout(function(){ autoCollapse(0); }, 500);
+  });
+})();
+</script>
 </body>
 </html>
