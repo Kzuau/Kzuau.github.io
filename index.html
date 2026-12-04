@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>鱿鱼炖墨汁 · KZUAU</title>
-<meta name="description" content="鱿鱼炖墨汁（KZUAU）的个人主页：小说连载进度、日常碎片、项目与随笔，还有一台常驻的背景音乐播放器。">
+<meta name="description" content="鱿鱼炖墨汁（KZUAU）的个人主页：小说连载进度、日常碎片、开源项目与随笔，还有一台常驻的背景音乐播放器。">
 <meta name="theme-color" content="#f3eef4" id="themeColor">
 <link rel="canonical" href="https://kzuau.github.io/">
 <link rel="icon" href="assets/avatar-180.jpg">
@@ -14,12 +14,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="鱿鱼炖墨汁 · KZUAU">
 <meta property="og:title" content="鱿鱼炖墨汁 · KZUAU">
-<meta property="og:description" content="一个写故事的普通人。记录小说连载、日常碎片与折腾过的小工具，站内常驻背景音乐。">
+<meta property="og:description" content="一个写故事的普通人。记录小说连载、日常碎片、Android 调优模块与折腾过的小工具，站内常驻背景音乐。">
 <meta property="og:url" content="https://kzuau.github.io/">
 <meta property="og:image" content="https://kzuau.github.io/assets/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="鱿鱼炖墨汁 · KZUAU">
-<meta name="twitter:description" content="一个写故事的普通人。记录小说连载、日常碎片与折腾过的小工具，站内常驻背景音乐。">
+<meta name="twitter:description" content="一个写故事的普通人。记录小说连载、日常碎片、Android 调优模块与折腾过的小工具，站内常驻背景音乐。">
 <script>
 /* 首屏前应用主题，避免闪烁 */
 try{
@@ -38,8 +38,8 @@ window.setTimeout(function(){ document.documentElement.classList.remove('booting
   "alternateName":"KZUAU",
   "url":"https://kzuau.github.io/",
   "sameAs":["https://github.com/kzuau"],
-  "description":"一个写故事的普通人，记录小说连载、日常碎片、项目与随笔。",
-  "knowsAbout":["写作","小说","日常生活","网页设计"]
+  "description":"一个写故事的普通人，记录小说连载、日常碎片、开源项目与随笔。",
+  "knowsAbout":["写作","小说","日常生活","网页设计","Android 系统调优","Shell 脚本"]
 }
 </script>
 <style>
@@ -2374,7 +2374,7 @@ const AUTHOR = {
   name: '鱿鱼炖墨汁',
   aka: 'KZUAU',
   tagline: '一个写故事的普通人',
-  bio: '写小说，也写生活。多数时间在连载，偶尔折腾小工具。这里放着码字进度、读书与日常碎片，还有一台常驻的背景音乐播放器。',
+  bio: '写小说，也写生活。多数时间在连载，闲下来会折腾 Android 系统调优和小工具。这里放着码字进度、读书与日常碎片，还有一台常驻的背景音乐播放器。',
   github: 'https://github.com/kzuau',
   qq: '1218865314',
   wechat: 'dunlegeyouyu',
@@ -2394,7 +2394,7 @@ const POSTS = [
       <ul>
         <li><strong>博客</strong>：写作进度、生活记录与随笔感想</li>
         <li><strong>笔记</strong>：平时积累的短文与备忘</li>
-        <li><strong>项目</strong>：自己动手做过的小工具与页面</li>
+        <li><strong>项目</strong>：GitHub 上的开源仓库与自用工具</li>
         <li><strong>音乐播放器</strong>：左下角常驻，可搜歌、收藏、只看收藏，也能用键盘控制，右侧箭头可收起</li>
       </ul>
       <h2>🎧 关于背景音乐</h2>
@@ -2443,17 +2443,14 @@ const POSTS = [
 
 const PROJECTS = [
   {
-    name:'kzuau.github.io', desc:'现在这个个人主页，单文件静态站点，柔和渐变与卡片式布局。',
-    lang:'HTML', langColor:'#e34c26', license:'MIT', state:'公开',
-    url:'https://github.com/kzuau/kzuau.github.io'
+    name:'HyperOS4-AllinOne', desc:'澎湃OS 4 全能优化模块：网络协议栈、Uperf 动态调度、游戏增强、温控与显示、电池养护、OTA 屏蔽，配一套可视化控制台。',
+    lang:'Shell', langColor:'#89e051', license:'MIT', state:'公开',
+    url:'https://github.com/Kzuau/HyperOS4-AllinOne'
   },
   {
-    name:'novel-notes', desc:'写作资料与大纲整理的本地备忘清单。',
-    lang:'Markdown', langColor:'#519aba', license:'—', state:'整理中', url:''
-  },
-  {
-    name:'toolbox', desc:'日常自用的小脚本与效率工具合集（持续补充）。',
-    lang:'JavaScript', langColor:'#f1e05a', license:'—', state:'整理中', url:''
+    name:'Kzuau.github.io', desc:'现在这个个人主页：原生 HTML / CSS / JS 的单文件静态站，含亮暗主题与常驻网页播放器。',
+    lang:'HTML', langColor:'#e34c26', license:'—', state:'公开',
+    url:'https://github.com/Kzuau/Kzuau.github.io'
   }
 ];
 
@@ -2466,7 +2463,7 @@ const NAV_LINKS = [
   { badge:'博', name:'博客', desc:'全部文章与随笔', url:'#/blog' },
   { badge:'签', name:'标签', desc:'按标签浏览文章', url:'#/tags' },
   { badge:'档', name:'归档', desc:'按时间线查看', url:'#/archives' },
-  { badge:'项', name:'项目', desc:'做过的小工具与页面', url:'#/projects' },
+  { badge:'项', name:'项目', desc:'GitHub 上的开源仓库', url:'#/projects' },
   { badge:'记', name:'笔记', desc:'零散记录与备忘', url:'#/notes' },
   { badge:'GH', name:'GitHub', desc:'kzuau 的代码仓库', url:AUTHOR.github, ext:true },
   { badge:'Q', name:'QQ', desc:'点此发起临时会话：' + AUTHOR.qq, url:'https://wpa.qq.com/msgrd?v=3&uin=' + AUTHOR.qq + '&site=qq&menu=yes', ext:true }
@@ -2743,7 +2740,7 @@ const routes = {
       </span>
       <div class="hero-name">${AUTHOR.name}</div>
       <h1>一个写故事的普通人</h1>
-      <p class="hero-sub">写小说，也写生活。这里放着连载进度、日常碎片，和一个常驻的背景音乐播放器。</p>
+      <p class="hero-sub">写小说，也写生活。这里放着连载进度、日常碎片、折腾过的项目，和一个常驻的背景音乐播放器。</p>
       <div class="actions">
         <a class="btn btn-primary" href="#/blog">博客</a>
         <a class="btn btn-secondary" href="${AUTHOR.github}" target="_blank" rel="noopener">Github <span>→</span></a>
@@ -2774,7 +2771,7 @@ const routes = {
       <div class="blog-main">
         <div class="page-head">
           <h1 class="page-title">博客</h1>
-          <p class="page-sub">写作进度、生活记录，以及偶尔的碎碎念。</p>
+          <p class="page-sub">写作进度、生活记录，偶尔也写点折腾系统的心得。</p>
         </div>
         <div class="page-meta"><span class="item">${iconDoc} 共 ${POSTS.length} 篇</span><span class="item">${iconClock} 持续更新</span></div>
         <div class="post-list" style="margin-top:16px">${list}</div>
@@ -2783,7 +2780,7 @@ const routes = {
         <div class="side-card profile-card">
           <img class="side-avatar" src="assets/avatar-180.jpg" alt="鱿鱼炖墨汁" width="64" height="64" loading="lazy">
           <div class="side-name">${AUTHOR.name}</div>
-          <p class="side-bio">写小说，也写生活。<br>记录码字进度与日常片段。</p>
+          <p class="side-bio">写小说，也写生活。<br>偶尔折腾 Android 调优模块。</p>
           <div class="side-links">
             <a href="${AUTHOR.github}" target="_blank" rel="noopener" aria-label="GitHub">${iconGithub}</a>
             <button type="button" data-copy="${AUTHOR.qq}" aria-label="复制 QQ">QQ</button>
@@ -2938,7 +2935,7 @@ const routes = {
       <div class="page-head">
         <div class="page-eyebrow">Projects</div>
         <h1 class="page-title">项目</h1>
-        <p class="page-sub">自己动手做过的小工具与页面，慢慢补充中。</p>
+        <p class="page-sub">GitHub 上的公开仓库：一个写字的站点，一套折腾系统的模块。</p>
       </div>
       <div class="project-grid">${cards}</div>
     </div>`;
@@ -3037,7 +3034,7 @@ const routes = {
       <div class="about-grid">
         <section class="panel glass">
           <h2>关于本站</h2>
-          <p>这是一个长期维护的个人站点：小说连载进度、读书与生活碎片、折腾过的小工具，都会慢慢放在这里。页面是单文件静态站，改起来轻，写起来也自在。可以去<a href="#/blog" style="color:var(--link)">博客</a>看看最近在写什么。</p>
+          <p>这是一个长期维护的个人站点：小说连载进度、读书与生活碎片、折腾过的小工具和 Android 调优模块，都会慢慢放在这里。页面是单文件静态站，不依赖构建工具，改起来轻，写起来也自在。想看最近在写什么可以去<a href="#/blog" style="color:var(--link)">博客</a>，想看代码可以去<a href="#/projects" style="color:var(--link)">项目</a>。</p>
         </section>
         <section class="panel glass">
           <h2>技术栈</h2>
@@ -3046,6 +3043,7 @@ const routes = {
             <li>原生样式 — 玻璃质感、亮暗主题与动效</li>
             <li>Web Audio / Shadow DOM — 常驻音乐播放器</li>
             <li>Media Session — 系统媒体控制与锁屏信息</li>
+            <li>Shell — Android 调优模块与运行时参数脚本</li>
             <li>静态托管 — GitHub Pages</li>
           </ul>
         </section>
