@@ -1701,9 +1701,9 @@ body.is-home footer{padding-bottom:118px!important}
 .kz-stage-prev,.kz-stage-next{display:none!important}
 .kz-stage-current{
   width:100%!important;max-width:760px;margin:0 auto;
-  height:24px!important;line-height:24px!important;font-size:15px!important;
+  height:24px!important;line-height:24px!important;font-size:16px!important;
 }
-.kz-stage-viz{height:34px!important;min-height:34px!important;border-radius:7px!important}
+.kz-stage-viz{height:40px!important;min-height:40px!important;border-radius:7px!important}
 body footer,body.is-home footer{padding-bottom:96px!important}
 .to-top{bottom:88px!important}
 body.kz-player-open .kz-stage-inner{padding-left:28px!important}
@@ -1712,7 +1712,7 @@ body.kz-player-open .kz-stage-inner{padding-left:28px!important}
   .kz-stage-inner{padding:0 14px!important}
   .kz-stage-center{padding:5px 0 6px!important}
   .kz-stage-current{font-size:14px!important;height:22px!important;line-height:22px!important}
-  .kz-stage-viz{height:32px!important;min-height:32px!important}
+  .kz-stage-viz{height:36px!important;min-height:36px!important}
   body footer,body.is-home footer{padding-bottom:94px!important}
   .to-top{bottom:86px!important}
 }
@@ -1720,9 +1720,499 @@ body.kz-player-open .kz-stage-inner{padding-left:28px!important}
   .kz-soundstage{height:64px!important}
   .kz-stage-center{padding:4px 0 5px!important;gap:1px!important}
   .kz-stage-current{font-size:13px!important;height:20px!important;line-height:20px!important}
-  .kz-stage-viz{height:28px!important;min-height:28px!important}
+  .kz-stage-viz{height:32px!important;min-height:32px!important}
   body footer,body.is-home footer{padding-bottom:86px!important}
   .to-top{bottom:78px!important}
+}
+</style>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=ZCOOL+QingKe+HuangYou&display=swap">
+<style id="kz-comic-skin">
+/* ============================================================
+   手绘墨线皮肤：粗墨边、硬阴影、网点、气泡
+   只接管颜色 / 字体 / 描边 / 阴影；背景图、头像、图标与所有交互逻辑不动
+   ============================================================ */
+html[data-theme]{
+  --kz-ink:#141210;
+  --kz-paper:#fffdf7;
+  --kz-paper-2:#fdf4e4;
+  --kz-red:#ff3333;
+  --kz-yellow:#ffcc00;
+  --kz-blue:#2f5cff;
+  --kz-green:#1fa84a;
+  --kz-edge:3px;
+  --kz-shadow:4px 4px 0 var(--kz-ink);
+  --kz-shadow-lg:7px 7px 0 var(--kz-ink);
+  --kz-dots:radial-gradient(color-mix(in srgb,var(--kz-ink) 13%,transparent) 1px,transparent 1.2px);
+  --kz-display:'Bangers','ZCOOL QingKe HuangYou','Arial Black',system-ui,sans-serif;
+  --kz-hand:'Comic Neue','Segoe UI',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  --font-sans:var(--kz-hand);
+  --text:var(--kz-ink);
+  --text-sub:color-mix(in srgb,var(--kz-ink) 74%,var(--kz-paper));
+  --text-faint:color-mix(in srgb,var(--kz-ink) 56%,var(--kz-paper));
+  --link:var(--kz-blue);
+  --line:color-mix(in srgb,var(--kz-ink) 32%,var(--kz-paper));
+  --line-soft:color-mix(in srgb,var(--kz-ink) 16%,var(--kz-paper));
+  --bg-soft:var(--kz-paper-2);
+  --bg-soft-2:color-mix(in srgb,var(--kz-yellow) 18%,var(--kz-paper));
+  --card:var(--kz-paper);
+  --glass:var(--kz-paper);
+  --glass-strong:var(--kz-paper);
+  --glass-border:var(--kz-ink);
+  --card-shadow:var(--kz-shadow);
+  --primary:var(--kz-yellow);
+  --primary-hover:var(--kz-yellow);
+  --btn-text:var(--kz-ink);
+  --bg:#fdf8ee;
+}
+html[data-theme="dark"]{
+  --kz-ink:#f5edde;
+  --kz-paper:#17131b;
+  --kz-paper-2:#221c27;
+  --kz-red:#ff5f5f;
+  --kz-yellow:#ffd23f;
+  --kz-blue:#7ea0ff;
+  --kz-green:#5bdc84;
+  --kz-shadow:4px 4px 0 #000;
+  --kz-shadow-lg:7px 7px 0 #000;
+  --bg:#100d14;
+}
+html[data-theme] body{
+  font-family:var(--kz-hand);
+  color:var(--kz-ink);
+  letter-spacing:.005em;
+}
+html[data-theme] body.is-home{background-color:transparent;background-image:none}
+html[data-theme] ::selection{background:var(--kz-yellow);color:var(--kz-ink)}
+html[data-theme] :focus-visible{outline:3px solid var(--kz-ink);outline-offset:3px;border-radius:0;box-shadow:none}
+html[data-theme] body #searchInput:focus,html[data-theme] body #searchInput:focus-visible{
+  outline:none;border-bottom-color:var(--kz-red);
+  background:color-mix(in srgb,var(--kz-yellow) 30%,transparent);
+}
+
+/* ---------- 顶栏：纸白胶囊 + 硬投影 ---------- */
+html[data-theme] body header{padding:12px 18px 0}
+html[data-theme] body .nav-shell{
+  height:60px;padding:0 12px 0 18px;gap:16px;
+  background:var(--kz-paper);border:3px solid var(--kz-ink);border-radius:999px;
+  box-shadow:5px 5px 0 var(--kz-ink);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme] body .brand{font-family:var(--kz-display);font-size:18px;letter-spacing:.08em;color:var(--kz-ink)}
+html[data-theme] body .brand-mark{border:2px solid var(--kz-ink);box-shadow:2px 2px 0 var(--kz-ink)}
+html[data-theme] body .nav-links a{
+  font-family:var(--kz-display);font-size:15px;letter-spacing:.07em;color:var(--kz-ink);
+  padding:1px 9px;border:2px solid transparent;border-radius:999px;
+  white-space:nowrap;flex:0 0 auto;
+}
+html[data-theme] body .nav-links a::after{height:0;display:none}
+html[data-theme] body .nav-links a:hover{background:var(--kz-paper-2);border-color:var(--kz-ink)}
+html[data-theme] body .nav-links a.active{
+  color:var(--kz-ink);background:var(--kz-yellow);border:2px solid var(--kz-ink);
+  box-shadow:2px 2px 0 var(--kz-ink);border-radius:999px;
+}
+html[data-theme] body .nav-pill{display:none}
+html[data-theme] body .nav-search{
+  height:36px;border-radius:999px;background:var(--kz-paper);border:2.5px solid var(--kz-ink);
+  box-shadow:2px 2px 0 var(--kz-ink);font-family:var(--kz-hand);color:var(--kz-ink);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme] body .nav-search:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--kz-ink)}
+html[data-theme] body .nav-search kbd{
+  border:2px solid var(--kz-ink);border-radius:3px;background:var(--kz-paper-2);
+  color:var(--kz-ink);font-family:var(--kz-hand);font-weight:700;font-size:10px;
+}
+html[data-theme] body .icon-btn{border-radius:6px;border:2px solid transparent;color:var(--kz-ink)}
+html[data-theme] body .icon-btn:hover{
+  background:var(--kz-yellow);border-color:var(--kz-ink);box-shadow:2px 2px 0 var(--kz-ink);
+  transform:translate(-1px,-1px);
+}
+html[data-theme] body .music-btn::before{display:none}
+html[data-theme] body .music-tip{
+  background:var(--kz-paper);border:2.5px solid var(--kz-ink);border-radius:4px;
+  box-shadow:3px 3px 0 var(--kz-ink);color:var(--kz-ink);font-weight:700;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+
+/* ---------- 抽屉 / 搜索 ---------- */
+html[data-theme] body .drawer{
+  background:var(--kz-paper);border-right:4px solid var(--kz-ink);box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme] body .drawer-mask,html[data-theme] body .search-mask{background:color-mix(in srgb,var(--kz-ink) 42%,transparent)}
+html[data-theme] body .drawer-title{
+  font-family:var(--kz-display);font-size:13px;letter-spacing:.18em;color:var(--kz-ink);
+  padding-bottom:11px;border-bottom:3px solid var(--kz-ink);margin-bottom:6px;
+}
+html[data-theme] body .drawer a{
+  font-family:var(--kz-hand);font-weight:700;font-size:15px;color:var(--kz-ink);
+  border-bottom:1.5px dashed color-mix(in srgb,var(--kz-ink) 24%,transparent);
+}
+html[data-theme] body .drawer a:hover{background:var(--kz-yellow);color:var(--kz-ink)}
+html[data-theme] body .drawer a.active{
+  background:var(--kz-paper);color:var(--kz-ink);box-shadow:inset 6px 0 0 var(--kz-red);padding-left:30px;
+}
+html[data-theme] body .drawer a .dot{
+  width:6px;height:6px;border-radius:0;background:var(--kz-ink);transform:rotate(45deg);
+}
+html[data-theme] body .drawer a.active .dot{background:var(--kz-red)}
+html[data-theme] body .search-panel{
+  background:var(--kz-paper);border:3px solid var(--kz-ink);border-radius:0;
+  box-shadow:10px 10px 0 var(--kz-ink);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme] body #searchInput{
+  font-family:var(--kz-hand);font-size:15px;color:var(--kz-ink);
+  border-bottom:3px solid var(--kz-ink);border-radius:0;background:transparent;
+}
+html[data-theme] body .search-item{border-radius:0;border-bottom:1.5px dashed color-mix(in srgb,var(--kz-ink) 22%,transparent)}
+html[data-theme] body .search-item:last-child{border-bottom:0}
+html[data-theme] body .search-item:hover,html[data-theme] body .search-item.active{
+  background:var(--kz-yellow);box-shadow:2px 2px 0 var(--kz-ink);
+}
+html[data-theme] body .search-item .type{
+  border:2px solid var(--kz-ink);border-radius:999px;background:var(--kz-paper);
+  color:var(--kz-ink);font-weight:700;font-size:10px;letter-spacing:.06em;
+}
+
+/* ---------- 按钮 ---------- */
+html[data-theme] body .btn{
+  border-radius:0;border:3px solid var(--kz-ink);padding:9px 22px;
+  font-family:var(--kz-display);font-size:16px;letter-spacing:.08em;font-weight:400;
+  box-shadow:var(--kz-shadow);color:var(--kz-ink);
+  transition:transform .1s ease,box-shadow .1s ease,background .1s ease,color .1s ease;
+}
+html[data-theme] body .btn:hover{transform:translate(-1px,-1px) rotate(1deg) scale(1.04);box-shadow:6px 6px 0 var(--kz-ink)}
+html[data-theme] body .btn:active{transform:translate(4px,4px);box-shadow:none}
+html[data-theme] body .btn-primary{background:var(--kz-red);color:var(--kz-paper);box-shadow:var(--kz-shadow)}
+html[data-theme] body .btn-primary:hover{background:var(--kz-yellow);color:var(--kz-ink)}
+html[data-theme] body .btn-primary::after{display:none}
+html[data-theme] body .btn-secondary{background:var(--kz-paper);border-color:var(--kz-ink);color:var(--kz-ink)}
+html[data-theme] body .btn-secondary:hover{background:var(--kz-paper);color:var(--kz-ink)}
+html[data-theme] body .btn-ghost{
+  background:var(--kz-paper);border:2.5px solid var(--kz-ink);border-radius:0;
+  box-shadow:3px 3px 0 var(--kz-ink);font-family:var(--kz-display);letter-spacing:.06em;font-size:14px;
+}
+html[data-theme] body .copy-btn,html[data-theme] body .share-btn{
+  border:2px solid var(--kz-ink);border-radius:999px;background:var(--kz-paper);
+  color:var(--kz-ink);box-shadow:2px 2px 0 var(--kz-ink);font-weight:700;
+}
+html[data-theme] body .copy-btn:hover,html[data-theme] body .share-btn:hover{
+  color:var(--kz-ink);background:var(--kz-yellow);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--kz-ink);
+}
+html[data-theme] body .music-mini-btn{
+  border:2px solid var(--kz-ink);border-radius:999px;background:var(--kz-paper);
+  color:var(--kz-ink);font-weight:700;box-shadow:2px 2px 0 var(--kz-ink);
+}
+html[data-theme] body .music-mini-btn:hover{background:var(--kz-yellow);color:var(--kz-ink);border-color:var(--kz-ink)}
+
+/* ---------- 标签 ---------- */
+html[data-theme] body .chip{
+  border:2px solid var(--kz-ink);border-radius:999px;background:var(--kz-paper);
+  color:var(--kz-ink);font-weight:700;font-size:11px;letter-spacing:.04em;
+  padding:3px 9px;box-shadow:2px 2px 0 var(--kz-ink);
+}
+html[data-theme] body .chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--kz-ink);filter:none}
+html[data-theme] body .c-blue{background:color-mix(in srgb,var(--kz-blue) 16%,var(--kz-paper));color:color-mix(in srgb,var(--kz-blue) 82%,var(--kz-ink))}
+html[data-theme] body .c-violet{background:color-mix(in srgb,#8b5cf6 16%,var(--kz-paper));color:color-mix(in srgb,#8b5cf6 80%,var(--kz-ink))}
+html[data-theme] body .c-pink{background:color-mix(in srgb,#ff5c8a 16%,var(--kz-paper));color:color-mix(in srgb,#ff5c8a 80%,var(--kz-ink))}
+html[data-theme] body .c-amber{background:color-mix(in srgb,#f0a020 18%,var(--kz-paper));color:color-mix(in srgb,#f0a020 74%,var(--kz-ink))}
+html[data-theme] body .c-teal{background:color-mix(in srgb,#14b8a6 16%,var(--kz-paper));color:color-mix(in srgb,#14b8a6 80%,var(--kz-ink))}
+
+/* ---------- 卡片：纸白 + 墨边 + 套印偏移 ---------- */
+html[data-theme] body .card,
+html[data-theme] body .post-row,
+html[data-theme] body .post-card,
+html[data-theme] body .project-card,
+html[data-theme] body .nav-link,
+html[data-theme] body .contact-card,
+html[data-theme] body .empty,
+html[data-theme] body .profile,
+html[data-theme] body .panel,
+html[data-theme] body .side-card,
+html[data-theme] body .toc,
+html[data-theme] body .article-main,
+html[data-theme] body .post-nav-card,
+html[data-theme] body .tag-cloud,
+html[data-theme] body .reward-qr{
+  background:var(--kz-paper);border:3px solid var(--kz-ink);border-radius:0;
+  box-shadow:var(--kz-shadow);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme] body .post-row:hover,
+html[data-theme] body .post-card:hover,
+html[data-theme] body .project-card:hover,
+html[data-theme] body .nav-link:hover,
+html[data-theme] body .contact-card:hover,
+html[data-theme] body .post-nav-card:hover{
+  transform:translate(-2px,-2px);box-shadow:var(--kz-shadow-lg);border-color:var(--kz-ink);
+}
+html[data-theme] body .toc-inline{
+  background:var(--kz-paper);border:2.5px solid var(--kz-ink);border-radius:0;
+  box-shadow:3px 3px 0 var(--kz-ink);
+}
+html[data-theme] body .article-main,
+html[data-theme] body .empty{
+  background-image:radial-gradient(color-mix(in srgb,var(--kz-ink) 5%,transparent) 1px,transparent 1.05px);
+  background-size:8px 8px;
+}
+html[data-theme] body .toc nav a{border-radius:0}
+html[data-theme] body .toc nav a:hover{background:var(--kz-paper-2);color:var(--kz-ink)}
+html[data-theme] body .toc nav a.active{background:var(--kz-yellow);color:var(--kz-ink);font-weight:700;box-shadow:2px 2px 0 var(--kz-ink)}
+html[data-theme] body .toc-title{font-family:var(--kz-display);font-size:13px;letter-spacing:.14em;color:var(--kz-ink)}
+html[data-theme] body .nav-link .badge,html[data-theme] body .contact-badge{
+  border:2px solid var(--kz-ink);border-radius:0;box-shadow:2px 2px 0 var(--kz-ink);
+  color:var(--kz-ink);font-family:var(--kz-display);font-size:14px;letter-spacing:.04em;
+}
+html[data-theme] body .side-avatar,html[data-theme] body .profile-avatar{
+  border:3px solid var(--kz-ink);box-shadow:3px 3px 0 var(--kz-ink);
+}
+html[data-theme] body .side-links a,html[data-theme] body .side-links button{
+  border:2px solid var(--kz-ink);border-radius:999px;background:var(--kz-paper);
+  box-shadow:2px 2px 0 var(--kz-ink);font-weight:700;
+}
+html[data-theme] body .side-links a:hover,html[data-theme] body .side-links button:hover{
+  background:var(--kz-yellow);color:var(--kz-ink);
+}
+html[data-theme] body .side-stats a{border-bottom:2px dotted var(--line)}
+html[data-theme] body .nav-link .badge{background:color-mix(in srgb,var(--kz-blue) 18%,var(--kz-paper))}
+html[data-theme] body .contact-badge{background:color-mix(in srgb,var(--kz-yellow) 40%,var(--kz-paper))}
+html[data-theme] body .pub-tag{border:2px solid var(--kz-ink);border-radius:999px;color:var(--kz-ink);font-weight:700}
+html[data-theme] body .empty-mark{
+  border:3px solid var(--kz-ink);border-radius:50%;background:var(--kz-yellow);
+  color:var(--kz-ink);box-shadow:4px 4px 0 var(--kz-ink);animation:none;
+}
+
+/* ---------- 标题与正文 ---------- */
+html[data-theme] body .page-title{
+  font-family:var(--kz-display);font-weight:400;font-size:34px;line-height:1.15;letter-spacing:.03em;
+  color:var(--kz-ink);
+}
+html[data-theme] body .page-title::after{
+  height:5px;width:58px;border-radius:0;margin-top:12px;
+  background:var(--kz-red);box-shadow:none;
+}
+html[data-theme] body .post-title,html[data-theme] body .project-name,html[data-theme] body .side-name,
+html[data-theme] body .block-title,html[data-theme] body .panel h2,html[data-theme] body .empty h2,
+html[data-theme] body .archive-year{letter-spacing:.02em}
+html[data-theme] body .post-title{font-size:15.5px;font-weight:700}
+html[data-theme] body .post-date,html[data-theme] body .post-meta,html[data-theme] body .page-meta{
+  font-weight:700;letter-spacing:.04em;
+}
+html[data-theme] body .breadcrumb{font-weight:700;letter-spacing:.03em}
+html[data-theme] body .breadcrumb .current{color:var(--kz-ink)}
+html[data-theme] body .archive-item{border-bottom:2px dotted var(--line)}
+html[data-theme] body .archive-year::after{height:3px;background:var(--kz-ink);opacity:.9}
+html[data-theme] body .article{color:var(--kz-ink);font-size:14.5px;line-height:1.9}
+html[data-theme] body .article h2,html[data-theme] body .article h3{
+  font-family:var(--kz-display);font-weight:400;letter-spacing:.03em;line-height:1.3;
+}
+html[data-theme] body .article h2{border-bottom:3px solid var(--kz-ink);padding-bottom:6px}
+html[data-theme] body .article a{
+  color:var(--kz-blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;
+}
+html[data-theme] body .article code{
+  border:2px solid var(--kz-ink);border-radius:0;background:var(--kz-paper-2);color:var(--kz-ink);
+  font-weight:700;
+}
+html[data-theme] body .article pre{
+  border:3px solid var(--kz-ink);border-radius:0;box-shadow:4px 4px 0 var(--kz-ink);background:var(--kz-paper-2);
+}
+html[data-theme] body .article blockquote{
+  border-left:5px solid var(--kz-red);border-radius:0;background:var(--kz-paper-2);padding-left:16px;
+}
+
+/* ---------- 首页首屏 ---------- */
+html[data-theme] body .hero{padding-top:62px}
+html[data-theme] body .hero::before{display:none}
+html[data-theme] body .hero-avatar{
+  border:3px solid var(--kz-ink);box-shadow:5px 5px 0 var(--kz-ink);
+}
+html[data-theme] body .hero-orbit{display:none}
+html[data-theme] body .hero-name{
+  font-family:var(--kz-display);font-weight:400;
+  font-size:clamp(46px,7.4vw,78px);line-height:1.05;letter-spacing:.03em;
+  background:none;background-clip:border-box;-webkit-background-clip:border-box;
+  color:var(--kz-yellow);-webkit-text-fill-color:var(--kz-yellow);
+  -webkit-text-stroke:2.5px var(--kz-ink);
+  text-shadow:6px 6px 0 var(--kz-ink);
+  rotate:-2deg;
+  margin-bottom:20px;
+}
+html[data-theme] body .hero h1{
+  display:inline-block;background:var(--kz-paper);border:3px solid var(--kz-ink);
+  padding:6px 22px 10px;box-shadow:6px 6px 0 var(--kz-ink);
+  font-family:var(--kz-display);font-weight:400;
+  font-size:clamp(26px,4.4vw,44px);line-height:1.18;letter-spacing:.02em;
+  color:var(--kz-ink);text-shadow:none;rotate:-1deg;margin-bottom:22px;
+}
+html[data-theme] body .hero h1::after{
+  height:5px;width:64px;border-radius:0;margin-top:10px;background:var(--kz-red);box-shadow:none;
+}
+html[data-theme] body .hero-sub{
+  position:relative;display:inline-block;background:var(--kz-paper);
+  border:3px solid var(--kz-ink);border-radius:24px;padding:14px 22px;
+  box-shadow:5px 5px 0 var(--kz-ink);color:var(--kz-ink);text-shadow:none;
+  font-size:14.5px;line-height:1.75;margin:4px 0 34px;
+}
+html[data-theme] body .hero-sub::before,
+html[data-theme] body .hero-sub::after{content:"";position:absolute;left:50%;border-style:solid;height:0;width:0}
+html[data-theme] body .hero-sub::before{
+  bottom:-19px;margin-left:-13px;border-width:19px 13px 0 13px;border-color:var(--kz-ink) transparent transparent transparent;
+}
+html[data-theme] body .hero-sub::after{
+  bottom:-13px;margin-left:-8px;border-width:13px 8px 0 8px;border-color:var(--kz-paper) transparent transparent transparent;
+}
+html[data-theme] body .hero-music{
+  background:var(--kz-paper);border:3px solid var(--kz-ink);border-radius:999px;
+  box-shadow:4px 4px 0 var(--kz-ink);padding:8px 14px;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme] body .hero-music:hover{background:var(--kz-paper);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--kz-ink)}
+html[data-theme] body .hero-music-kicker{font-family:var(--kz-display);font-size:10px;letter-spacing:.16em;color:var(--kz-red)}
+html[data-theme] body .hero-music-title{color:var(--kz-ink);font-weight:700}
+html[data-theme] body .hero-music-state{border-left:2px solid var(--kz-ink);color:var(--kz-blue);font-weight:700;letter-spacing:.06em}
+
+/* ---------- 页脚 / 浮层 ---------- */
+html[data-theme] body footer,
+html[data-theme] body.is-home footer{
+  background:var(--kz-paper);border-top:4px solid var(--kz-ink);color:var(--kz-ink);
+  font-family:var(--kz-hand);font-size:11.5px;letter-spacing:.03em;text-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme] body .footer-links a{color:var(--kz-ink);font-weight:700}
+html[data-theme] body .footer-links a:hover{color:var(--kz-red)}
+html[data-theme] body .to-top{
+  background:var(--kz-paper);border:3px solid var(--kz-ink);border-radius:0;
+  box-shadow:4px 4px 0 var(--kz-ink);color:var(--kz-ink);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme] body .to-top:hover{background:var(--kz-yellow);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--kz-ink)}
+html[data-theme] body .toast{
+  background:var(--kz-ink);color:var(--kz-paper);border:3px solid var(--kz-ink);
+  border-radius:0;box-shadow:6px 6px 0 var(--kz-red);font-weight:700;letter-spacing:.03em;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme] body .progress{height:4px;background:var(--kz-red)}
+html[data-theme] body .shortcut-grid kbd{
+  border:2px solid var(--kz-ink);border-bottom-width:4px;border-radius:3px;
+  background:var(--kz-paper);color:var(--kz-ink);font-weight:700;
+}
+html[data-theme] body .music-now{
+  background:var(--kz-paper);border:2px solid var(--kz-ink);border-radius:999px;box-shadow:2px 2px 0 var(--kz-ink);
+}
+html[data-theme] body .music-now-title{color:var(--kz-ink);font-weight:700}
+
+@media(max-width:980px){
+  html[data-theme] body .nav-shell{gap:10px;padding:0 10px 0 14px}
+  html[data-theme] body .nav-links{gap:4px}
+}
+@media(max-width:860px){
+  html[data-theme] body .nav-search{display:none}
+}
+@media(max-width:900px){
+  html[data-theme] body header{padding:8px 12px 0}
+  html[data-theme] body .nav-shell{height:56px;box-shadow:4px 4px 0 var(--kz-ink)}
+  html[data-theme] body .nav-links a{font-size:14px;padding:1px 7px}
+}
+@media(max-width:520px){
+  html[data-theme] body .hero{padding-top:26px}
+  html[data-theme] body .hero-avatar-wrap{margin-bottom:14px}
+  html[data-theme] body .hero-name{font-size:clamp(38px,11.6vw,52px);-webkit-text-stroke-width:2px;text-shadow:4px 4px 0 var(--kz-ink);margin-bottom:10px}
+  html[data-theme] body .hero h1{padding:6px 14px 9px;box-shadow:4px 4px 0 var(--kz-ink);margin-bottom:12px}
+  html[data-theme] body .hero-sub{padding:11px 15px;border-radius:20px;font-size:13px;line-height:1.72;margin-bottom:18px}
+  html[data-theme] body .hero-music{padding:7px 12px}
+  html[data-theme] body .page-title{font-size:28px}
+  html[data-theme] body .card,html[data-theme] body .post-row,html[data-theme] body .post-card,
+  html[data-theme] body .project-card,html[data-theme] body .nav-link,html[data-theme] body .contact-card,
+  html[data-theme] body .empty,html[data-theme] body .profile,html[data-theme] body .panel,
+  html[data-theme] body .side-card,html[data-theme] body .toc,html[data-theme] body .article-main,
+  html[data-theme] body .post-nav-card,html[data-theme] body .tag-cloud{box-shadow:4px 4px 0 var(--kz-ink)}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme] body .btn:hover{transform:none}
+}
+@media(max-width:360px){
+  html[data-theme] body .hero{padding-top:12px}
+  html[data-theme] body .hero-avatar-wrap{margin-bottom:10px}
+  html[data-theme] body .hero-name{margin-bottom:6px;font-size:clamp(34px,10.6vw,44px)}
+  html[data-theme] body .hero h1{margin-bottom:6px;font-size:19px}
+  html[data-theme] body .hero-sub{margin-bottom:17px;line-height:1.65}
+  html[data-theme] body .actions{gap:8px}
+  html[data-theme] body .actions .btn{padding-top:9px;padding-bottom:9px;box-shadow:3px 3px 0 var(--kz-ink)}
+}
+
+/* ---------- 底部声场：同步歌词 + 节拍频谱 ---------- */
+html[data-theme] body .kz-soundstage{
+  background:var(--kz-paper) !important;
+  border-top:3px solid var(--kz-ink) !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  color:var(--kz-ink);
+  font-family:var(--kz-hand);
+}
+html[data-theme] body .kz-soundstage::after{display:none}
+html[data-theme] body .kz-stage-progress{
+  height:3px;background:color-mix(in srgb,var(--kz-ink) 13%,var(--kz-paper));
+}
+html[data-theme] body .kz-stage-progress i{background:var(--kz-red);box-shadow:none}
+html[data-theme] body .kz-stage-current{
+  font-family:var(--kz-hand);font-weight:700;letter-spacing:.01em;color:var(--kz-ink);
+}
+html[data-theme] body .kz-stage-base{color:color-mix(in srgb,var(--kz-ink) 46%,var(--kz-paper));opacity:1}
+html[data-theme] body .kz-stage-fill{
+  background:var(--kz-red);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:none;
+}
+html[data-theme] body .kz-stage-lyrics:hover .kz-stage-fill{filter:none}
+html[data-theme] body .kz-stage-viz{
+  background:transparent !important;box-shadow:none !important;border-radius:0 !important;
+}
+html[data-theme] body .kz-stage-cover,
+html[data-theme] body .kz-stage-play,
+html[data-theme] body .kz-stage-nav button,
+html[data-theme] body .kz-stage-expand{border-color:var(--kz-ink)}
+html[data-theme] body .kz-stage-play{
+  background:var(--kz-red);box-shadow:2px 2px 0 var(--kz-ink);
+  border:2.5px solid var(--kz-ink);border-radius:50%;
+}
+html[data-theme] body .kz-stage-play:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--kz-ink)}
+html[data-theme] body .kz-stage-cover{border:2.5px solid var(--kz-ink);border-radius:0;box-shadow:2px 2px 0 var(--kz-ink)}
+html[data-theme] body .kz-stage-nav button,
+html[data-theme] body .kz-stage-expand{
+  background:var(--kz-paper);color:var(--kz-ink);border:2.5px solid var(--kz-ink);
+  box-shadow:2px 2px 0 var(--kz-ink);
+}
+html[data-theme] body .kz-stage-nav button:hover,
+html[data-theme] body .kz-stage-expand:hover{background:var(--kz-yellow);color:var(--kz-ink)}
+html[data-theme] body .kz-stage-kicker{color:color-mix(in srgb,var(--kz-ink) 70%,var(--kz-paper));font-family:var(--kz-display);letter-spacing:.16em}
+html[data-theme] body .kz-stage-kicker::before{background:var(--kz-red);box-shadow:none;border-radius:0}
+html[data-theme] body .kz-stage-title{color:var(--kz-ink);font-family:var(--kz-display);font-weight:400;font-size:15px;letter-spacing:.02em}
+html[data-theme] body .kz-stage-artist,
+html[data-theme] body .kz-stage-time{color:color-mix(in srgb,var(--kz-ink) 58%,var(--kz-paper))}
+html[data-theme] body .kz-stage-prev,
+html[data-theme] body .kz-stage-next{color:color-mix(in srgb,var(--kz-ink) 48%,var(--kz-paper));opacity:.8}
+
+/* 收起时贴边的播放器把手 */
+html[data-theme] body .kz-collapsed-handle{
+  width:34px;
+  border:3px solid var(--kz-ink);border-left:0;
+  border-radius:0 12px 12px 0;
+  background:var(--kz-paper);
+  box-shadow:4px 4px 0 var(--kz-ink);
+}
+html[data-theme] body .kz-collapsed-handle:hover{width:38px;box-shadow:5px 5px 0 var(--kz-ink)}
+html[data-theme] body .kz-collapsed-handle .kz-handle-cover{
+  border:2px solid var(--kz-ink);border-radius:0;box-shadow:1px 1px 0 var(--kz-ink);
+}
+html[data-theme] body .kz-collapsed-handle .kz-handle-label{
+  font-family:var(--kz-display);font-size:10px;letter-spacing:.1em;color:var(--kz-ink);
+  writing-mode:vertical-rl;text-orientation:upright;
+}
+html[data-theme] body .kz-collapsed-handle .kz-handle-arrow{color:var(--kz-ink)}
+@media(max-width:520px){
+  html[data-theme] body .kz-collapsed-handle{width:32px;height:132px}
+  html[data-theme] body .kz-collapsed-handle:hover{width:36px}
 }
 </style>
 </head>
@@ -3735,6 +4225,458 @@ html[data-theme="dark"] .kz-sleep-menu small{color:#b98ba0}
 :host-context(html[data-theme="dark"]) .fullscreen-lyrics-dialog .fullscreen-lyric-item{color:#d3afbe!important}
 :host-context(html[data-theme="dark"]) .fullscreen-lyrics-dialog .fullscreen-lyric-item.active{color:#ffd4e1!important;background:#4a2637!important}
 
+/* ============================================================
+   v7 · 墨线漫画皮肤：纸白面板 + 粗墨边 + 硬投影
+   覆盖上面的粉色版本；布局尺寸沿用，只重做视觉与层级
+   ============================================================ */
+:host-context(html[data-theme]) .music-player-box{
+  width:min(280px,calc(100vw - 54px)) !important;
+  height:auto !important;
+  padding-bottom:0 !important;
+  color:var(--kz-ink,#141210) !important;
+  border:3px solid var(--kz-ink,#141210) !important;
+  border-left:0 !important;
+  border-radius:0 14px 14px 0 !important;
+  background:var(--kz-paper,#fffdf7) !important;
+  box-shadow:7px 7px 0 var(--kz-ink,#141210) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  overflow:visible !important;
+}
+/* 顶部一条胶带，像贴在本子上的播放器 */
+:host-context(html[data-theme]) .music-player-box::before{
+  content:"";position:absolute;left:16px;top:-15px;width:74px;height:22px;z-index:6;
+  background:color-mix(in srgb,var(--kz-yellow,#ffcc00) 58%,#fff);
+  border:2.5px solid var(--kz-ink,#141210);
+  transform:rotate(-4deg);
+  box-shadow:2px 2px 0 var(--kz-ink,#141210);
+  clip-path:none !important;
+  border-radius:0 !important;
+  pointer-events:none;
+}
+:host-context(html[data-theme]) .music-player-box::after{content:none !important}
+
+/* 控制区 */
+:host-context(html[data-theme]) .music-player-box .control-box{
+  height:146px !important;
+  padding:11px 12px 0 10px !important;
+  border-radius:0 !important;
+  background:var(--kz-paper,#fffdf7) !important;
+  box-shadow:none !important;
+  border-bottom:3px solid var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .control-box::after{content:none !important}
+
+/* 封面：唱片 */
+:host-context(html[data-theme]) .music-player-box .left-music-control-box{
+  width:58px !important;height:58px !important;flex:0 0 58px !important;margin-top:1px;
+}
+:host-context(html[data-theme]) .music-player-box .music-cover-box{
+  width:58px !important;height:58px !important;box-sizing:border-box !important;
+  border:3px solid var(--kz-ink,#141210) !important;
+  border-radius:50% !important;
+  background:var(--kz-paper,#fffdf7) !important;
+  box-shadow:3px 3px 0 var(--kz-ink,#141210) !important;
+  overflow:hidden !important;
+}
+:host-context(html[data-theme]) .music-player-box .music-cover-box .song-cover{
+  display:block;width:100% !important;height:100% !important;
+  border-radius:50% !important;object-fit:cover;
+}
+:host-context(html[data-theme]) .music-player-box .music-cover-box::after{
+  content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;
+  border-radius:50%;box-sizing:border-box;z-index:3;pointer-events:none;
+  background:var(--kz-paper,#fffdf7);border:2.5px solid var(--kz-ink,#141210);
+}
+:host-context(html[data-theme]) .music-player-box:has(.play-control-btn .pause.show) .music-cover-box .song-cover{
+  animation:kzcSpin 9s linear infinite;
+}
+@keyframes kzcSpin{to{transform:rotate(360deg)}}
+
+/* 曲名 */
+:host-context(html[data-theme]) .music-player-box .top-control-box .introduction{padding:3px 56px 0 0 !important}
+:host-context(html[data-theme]) .music-player-box .top-control-box .introduction::before{
+  content:"NOW PLAYING";
+  font-family:var(--kz-display,'Bangers','Arial Black',sans-serif) !important;
+  font-size:9px !important;line-height:1.1 !important;letter-spacing:.18em !important;
+  color:var(--kz-ink,#141210) !important;opacity:1 !important;
+  margin:0 0 5px !important;padding-left:10px;
+  background:radial-gradient(circle,var(--kz-red,#ff3333) 2.4px,transparent 3px) left center/7px 7px no-repeat;
+}
+:host-context(html[data-theme]) .music-player-box .top-control-box .song-name{
+  font-family:var(--kz-display,'Bangers','Arial Black',sans-serif) !important;
+  font-size:20px !important;line-height:1.08 !important;font-weight:400 !important;
+  letter-spacing:.01em;color:var(--kz-ink,#141210) !important;text-shadow:none !important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+:host-context(html[data-theme]) .music-player-box .top-control-box .singer{
+  font-family:var(--kz-hand,'Comic Neue',sans-serif) !important;
+  font-size:11px !important;font-weight:700 !important;margin-top:3px !important;
+  color:color-mix(in srgb,var(--kz-ink,#141210) 62%,var(--kz-paper,#fffdf7)) !important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* 右上小按钮 */
+:host-context(html[data-theme]) .kz-now-actions .kz-now-btn{
+  width:24px;height:24px;border-radius:0;border:2px solid var(--kz-ink,#141210) !important;
+  background:var(--kz-paper,#fffdf7) !important;color:var(--kz-ink,#141210) !important;
+  box-shadow:2px 2px 0 var(--kz-ink,#141210) !important;font-size:12px;
+  transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+}
+:host-context(html[data-theme]) .kz-now-actions .kz-now-btn:hover{
+  background:var(--kz-yellow,#ffcc00) !important;color:var(--kz-ink,#141210) !important;
+  transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .kz-now-actions .kz-now-btn.on{
+  background:var(--kz-red,#ff3333) !important;color:#fff !important;border-color:var(--kz-ink,#141210) !important;
+  box-shadow:2px 2px 0 var(--kz-ink,#141210) !important;
+}
+
+/* 进度 */
+:host-context(html[data-theme]) .music-player-box .total-audio-progress{height:12px !important;min-height:12px !important}
+:host-context(html[data-theme]) .music-player-box .total-audio-progress::before{
+  height:4px;margin-top:-2px;border-radius:0 !important;
+  background:color-mix(in srgb,var(--kz-ink,#141210) 20%,var(--kz-paper,#fffdf7)) !important;
+}
+:host-context(html[data-theme]) .music-player-box .audio-progress{
+  height:4px !important;margin-top:-2px;border-radius:0 !important;
+  background:var(--kz-red,#ff3333) !important;box-shadow:none !important;
+}
+:host-context(html[data-theme]) .music-player-box .audio-progress::after{
+  content:"";width:11px;height:11px;right:-5px;margin-top:-5.5px;box-sizing:border-box;
+  border-radius:0;transform:rotate(45deg);
+  background:var(--kz-yellow,#ffcc00);border:2px solid var(--kz-ink,#141210);box-shadow:none;
+}
+:host-context(html[data-theme]) .music-player-box .buffer-progress-bar{
+  height:4px !important;border-radius:0 !important;
+  background:color-mix(in srgb,var(--kz-ink,#141210) 9%,transparent) !important;
+}
+:host-context(html[data-theme]) .music-player-box .total-audio-progress xf-audio-waveform{display:none !important}
+
+/* 传输键 */
+:host-context(html[data-theme]) .music-player-box .basic-control-box{
+  width:176px !important;height:46px !important;bottom:2px !important;
+}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn{
+  width:34px !important;height:34px !important;border-radius:50% !important;
+  border:2.5px solid var(--kz-ink,#141210);background:var(--kz-paper,#fffdf7);
+  color:var(--kz-ink,#141210) !important;box-shadow:2px 2px 0 var(--kz-ink,#141210);
+  transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn:hover{
+  background:var(--kz-yellow,#ffcc00) !important;color:var(--kz-ink,#141210) !important;
+  transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn:active{
+  transform:translate(2px,2px);box-shadow:0 0 0 var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn .iconfont{
+  font-size:15px !important;line-height:1 !important;color:var(--kz-ink,#141210) !important;
+  -webkit-text-fill-color:var(--kz-ink,#141210) !important;opacity:1 !important;
+}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn.play-control-btn{
+  width:46px !important;height:46px !important;flex:0 0 46px;
+  background:var(--kz-red,#ff3333) !important;color:#fff !important;
+  border:3px solid var(--kz-ink,#141210) !important;
+  box-shadow:3px 3px 0 var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn.play-control-btn:hover{
+  background:var(--kz-red,#ff3333) !important;
+  transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn.play-control-btn:active{
+  transform:translate(2px,2px);box-shadow:0 0 0 var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn.play-control-btn .iconfont{
+  font-size:17px !important;line-height:1 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;opacity:1 !important;
+}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn.play-control-btn .iconfont.hide{display:none !important}
+:host-context(html[data-theme]) .music-player-box .basic-control-btn.play-control-btn::before{content:none !important}
+
+/* 底部小图标 */
+:host-context(html[data-theme]) .music-player-box .bottom-control-box .volume-toggle-btn .iconfont,
+:host-context(html[data-theme]) .music-player-box .bottom-control-box .player-play-mode-btn-control .iconfont,
+:host-context(html[data-theme]) .music-player-box .bottom-control-box .playlist-btn .iconfont{
+  color:var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .lyric-control .lyric-switch .slider{
+  width:26px !important;height:16px !important;border-radius:999px !important;box-sizing:border-box !important;
+  background:var(--kz-paper,#fffdf7) !important;
+  border:2px solid var(--kz-ink,#141210) !important;box-shadow:none !important;
+}
+:host-context(html[data-theme]) .music-player-box .lyric-control .lyric-switch .slider::before{
+  width:9px !important;height:9px !important;left:2px !important;top:1.5px !important;
+  background:var(--kz-ink,#141210) !important;box-shadow:none !important;border:0 !important;
+}
+:host-context(html[data-theme]) .music-player-box .lyric-control .lyric-switch .slider::after{
+  content:"词";right:3px;top:2px;font:700 7px/10px "Microsoft YaHei",sans-serif;color:color-mix(in srgb,var(--kz-ink,#141210) 55%,var(--kz-paper,#fffdf7));
+}
+:host-context(html[data-theme]) .music-player-box .lyric-control .lyric-switch .checkbox-box:checked+.slider{
+  background:var(--kz-red,#ff3333) !important;
+}
+:host-context(html[data-theme]) .music-player-box .lyric-control .lyric-switch .checkbox-box:checked+.slider::before{
+  transform:translateX(10px) !important;background:#fff !important;
+}
+:host-context(html[data-theme]) .music-player-box .lyric-control .lyric-switch .checkbox-box:checked+.slider::after{
+  right:auto;left:3px;color:#fff;
+}
+
+/* 歌单 */
+:host-context(html[data-theme]) .music-player-box .song-list-control{
+  background:var(--kz-paper,#fffdf7) !important;
+  border-radius:0 !important;border:0 !important;box-shadow:none !important;
+  --scrollbar-size:6px;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control::after{
+  background:linear-gradient(rgba(0,0,0,0),var(--kz-paper,#fffdf7)) !important;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control::-webkit-scrollbar{width:6px}
+:host-context(html[data-theme]) .music-player-box .song-list-control::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb,var(--kz-ink,#141210) 38%,var(--kz-paper,#fffdf7));border-radius:0;
+}
+:host-context(html[data-theme]) .music-player-box .kz-list-tools{
+  gap:6px;padding:8px 9px 7px;
+  background:var(--kz-paper,#fffdf7) !important;
+  border-bottom:2.5px solid var(--kz-ink,#141210);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+:host-context(html[data-theme]) .music-player-box .kz-list-search{
+  height:26px;padding:0 10px;
+  border:2px solid var(--kz-ink,#141210) !important;border-radius:999px;
+  background:var(--kz-paper,#fffdf7) !important;color:var(--kz-ink,#141210) !important;
+  font-family:var(--kz-hand,'Comic Neue',sans-serif);font-size:11px;
+}
+:host-context(html[data-theme]) .music-player-box .kz-list-search::placeholder{
+  color:color-mix(in srgb,var(--kz-ink,#141210) 44%,var(--kz-paper,#fffdf7));
+}
+:host-context(html[data-theme]) .music-player-box .kz-list-search:focus{
+  border-color:var(--kz-ink,#141210);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--kz-yellow,#ffcc00) 62%,transparent);
+  background:var(--kz-paper,#fffdf7);
+}
+:host-context(html[data-theme]) .music-player-box .kz-list-btn{
+  width:26px;height:26px;flex:0 0 26px;
+  border:2px solid var(--kz-ink,#141210) !important;border-radius:999px;
+  background:var(--kz-paper,#fffdf7) !important;color:var(--kz-ink,#141210) !important;
+  box-shadow:2px 2px 0 var(--kz-ink,#141210) !important;
+  transition:transform .12s ease,box-shadow .12s ease,background .12s ease,color .12s ease;
+}
+:host-context(html[data-theme]) .music-player-box .kz-list-btn:hover{
+  background:var(--kz-yellow,#ffcc00);color:var(--kz-ink,#141210);
+  transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--kz-ink,#141210);
+}
+:host-context(html[data-theme]) .music-player-box .kz-list-btn.on{
+  background:var(--kz-red,#ff3333);color:#fff;border-color:var(--kz-ink,#141210);
+}
+:host-context(html[data-theme]) .music-player-box .song-list-box{padding:4px 0 8px !important;gap:0 !important}
+:host-context(html[data-theme]) .music-player-box .song-list-control .song-item{
+  height:56px !important;min-height:56px !important;padding:6px 9px !important;
+  border-radius:0 !important;background:transparent !important;
+  border:0 !important;
+  border-bottom:1.5px dashed color-mix(in srgb,var(--kz-ink,#141210) 26%,var(--kz-paper,#fffdf7)) !important;
+  transition:background .14s ease;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control .song-item:hover{
+  background:color-mix(in srgb,var(--kz-yellow,#ffcc00) 24%,transparent) !important;
+  box-shadow:none !important;transform:none !important;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control .song-item.active{
+  background:color-mix(in srgb,var(--kz-yellow,#ffcc00) 56%,var(--kz-paper,#fffdf7)) !important;
+  border-color:transparent !important;box-shadow:none !important;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control .song-item.active::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  border-radius:0 !important;background:var(--kz-red,#ff3333) !important;
+}
+/* 深色：当前曲用黄色马克笔整条涂亮，文字压回墨色（放在通用规则之后才能盖住） */
+:host-context(html[data-theme]) .music-player-box .song-list-img{
+  width:38px !important;height:38px !important;flex:0 0 38px !important;
+  border-radius:0 !important;
+  border:2px solid var(--kz-ink,#141210) !important;
+  box-shadow:2px 2px 0 var(--kz-ink,#141210) !important;
+  overflow:hidden;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control .song-item.active .song-list-img{
+  box-shadow:2px 2px 0 var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control .song-title .song-name{
+  font-family:var(--kz-hand,'Comic Neue',sans-serif) !important;
+  font-size:12px !important;line-height:1.35 !important;font-weight:700 !important;
+  color:var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control .song-item.active .song-title .song-name{
+  color:var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control .song-author{
+  font-family:var(--kz-hand,'Comic Neue',sans-serif) !important;
+  font-size:9.5px !important;
+  color:color-mix(in srgb,var(--kz-ink,#141210) 56%,var(--kz-paper,#fffdf7)) !important;
+}
+:host-context(html[data-theme]) .music-player-box .song-list-control .song-time{
+  font-family:var(--kz-hand,'Comic Neue',sans-serif) !important;
+  font-size:8.5px !important;
+  color:color-mix(in srgb,var(--kz-ink,#141210) 40%,var(--kz-paper,#fffdf7)) !important;
+}
+/* 深色：当前曲用黄色马克笔整条涂亮，文字压回墨色（放在通用规则之后才能盖住） */
+:host-context(html[data-theme="dark"]) .music-player-box .song-list-control .song-item.active{
+  background:color-mix(in srgb,var(--kz-yellow,#ffd23f) 88%,#000) !important;
+}
+:host-context(html[data-theme="dark"]) .music-player-box .song-list-control .song-item.active .song-title .song-name{
+  color:#141210 !important;
+}
+:host-context(html[data-theme="dark"]) .music-player-box .song-list-control .song-item.active .song-author{
+  color:rgba(20,18,16,.72) !important;
+}
+:host-context(html[data-theme="dark"]) .music-player-box .song-list-control .song-item.active .song-time{
+  color:rgba(20,18,16,.55) !important;
+}
+:host-context(html[data-theme="dark"]) .music-player-box .song-list-control .song-item.active .kz-fav{
+  color:rgba(20,18,16,.5) !important;
+}
+:host-context(html[data-theme="dark"]) .music-player-box .song-list-control .song-item.active .kz-fav.on{
+  color:#141210 !important;
+}
+:host-context(html[data-theme="dark"]) .music-player-box .song-list-control .song-item:hover{
+  background:color-mix(in srgb,var(--kz-yellow,#ffd23f) 9%,transparent) !important;
+}
+:host-context(html[data-theme]) .music-player-box .kz-fav{
+  color:color-mix(in srgb,var(--kz-ink,#141210) 52%,var(--kz-paper,#fffdf7));opacity:.75;
+}
+:host-context(html[data-theme]) .music-player-box .kz-fav.on{color:var(--kz-red,#ff3333);opacity:1}
+:host-context(html[data-theme]) .music-player-box .kz-fav:hover{
+  background:color-mix(in srgb,var(--kz-red,#ff3333) 14%,transparent);
+  color:var(--kz-red,#ff3333);transform:scale(1.1);
+}
+
+/* 收起把手 */
+:host-context(html[data-theme]) .music-player-box .switching-btn{
+  border-radius:0 10px 10px 0 !important;
+  background:var(--kz-ink,#141210) !important;
+  border:3px solid var(--kz-ink,#141210) !important;border-left:0 !important;
+  box-shadow:4px 4px 0 color-mix(in srgb,var(--kz-ink,#141210) 45%,transparent) !important;
+  color:var(--kz-paper,#fffdf7) !important;
+}
+:host-context(html[data-theme]) .music-player-box .switching-btn:hover{
+  background:var(--kz-red,#ff3333) !important;
+  box-shadow:5px 5px 0 color-mix(in srgb,var(--kz-ink,#141210) 45%,transparent) !important;
+}
+:host-context(html[data-theme]) .music-player-box .switching-btn::before{content:none !important}
+:host-context(html[data-theme]) .music-player-box .switching-btn .iconfont{
+  color:var(--kz-paper,#fffdf7) !important;font-weight:700;
+}
+:host-context(html[data-theme]) .music-player-box .switching-btn::after{
+  border-radius:0 !important;
+  box-shadow:0 0 0 2px var(--kz-ink,#141210) !important;
+}
+
+/* 睡眠菜单 */
+:host-context(html[data-theme]) .kz-sleep-menu{
+  background:var(--kz-paper,#fffdf7) !important;
+  border:2.5px solid var(--kz-ink,#141210) !important;
+  border-radius:0 !important;
+  box-shadow:4px 4px 0 var(--kz-ink,#141210) !important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+:host-context(html[data-theme]) .kz-sleep-title{
+  font-family:var(--kz-display,'Bangers',sans-serif);font-size:8px;letter-spacing:.16em;
+  color:color-mix(in srgb,var(--kz-ink,#141210) 62%,var(--kz-paper,#fffdf7));
+}
+:host-context(html[data-theme]) .kz-sleep-menu button{
+  border-radius:0 !important;color:var(--kz-ink,#141210) !important;
+  font-family:var(--kz-hand,'Comic Neue',sans-serif);font-weight:700;
+  background:transparent !important;
+}
+:host-context(html[data-theme]) .kz-sleep-menu button:hover{
+  background:color-mix(in srgb,var(--kz-yellow,#ffcc00) 42%,var(--kz-paper,#fffdf7));color:var(--kz-ink,#141210);
+}
+:host-context(html[data-theme]) .kz-sleep-menu button.on{
+  background:var(--kz-yellow,#ffcc00);color:var(--kz-ink,#141210);font-weight:700;
+}
+:host-context(html[data-theme]) .kz-sleep-menu button b{
+  color:color-mix(in srgb,var(--kz-ink,#141210) 52%,var(--kz-paper,#fffdf7)) !important;
+  font-family:var(--kz-display);font-size:9px;letter-spacing:.06em;
+}
+:host-context(html[data-theme]) .kz-sleep-badge{
+  background:var(--kz-red,#ff3333);color:#fff;border-radius:0;
+  box-shadow:none;font-weight:700;
+}
+
+/* 全屏歌词 */
+:host-context(html[data-theme]) .fullscreen-lyrics-mask{
+  background:color-mix(in srgb,var(--kz-ink,#141210) 52%,transparent) !important;
+  -webkit-backdrop-filter:blur(6px) !important;backdrop-filter:blur(6px) !important;
+}
+:host-context(html[data-theme]) .fullscreen-lyrics-dialog{
+  background:var(--kz-paper,#fffdf7) !important;
+  border:3px solid var(--kz-ink,#141210) !important;
+  border-radius:0 !important;
+  box-shadow:10px 10px 0 var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .fullscreen-lyrics-dialog .fullscreen-lyrics-header{
+  border-bottom:2.5px solid var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .fullscreen-lyrics-dialog .fullscreen-lyrics-title h3{
+  font-family:var(--kz-display,'Bangers',sans-serif) !important;
+  color:var(--kz-ink,#141210) !important;font-size:21px !important;font-weight:400 !important;
+}
+:host-context(html[data-theme]) .fullscreen-lyrics-dialog .fullscreen-lyrics-title p{
+  color:color-mix(in srgb,var(--kz-ink,#141210) 58%,var(--kz-paper,#fffdf7)) !important;
+}
+:host-context(html[data-theme]) .fullscreen-lyrics-dialog .fullscreen-lyrics-close{
+  border:2.5px solid var(--kz-ink,#141210) !important;border-radius:0 !important;
+  background:var(--kz-paper,#fffdf7) !important;color:var(--kz-ink,#141210) !important;
+  box-shadow:2px 2px 0 var(--kz-ink,#141210) !important;
+}
+:host-context(html[data-theme]) .fullscreen-lyrics-dialog .fullscreen-lyric-item{
+  border-radius:0 !important;
+  color:color-mix(in srgb,var(--kz-ink,#141210) 62%,var(--kz-paper,#fffdf7)) !important;
+  font-family:var(--kz-hand,'Comic Neue',sans-serif) !important;
+}
+:host-context(html[data-theme]) .fullscreen-lyrics-dialog .fullscreen-lyric-item.active{
+  color:var(--kz-ink,#141210) !important;
+  background:color-mix(in srgb,var(--kz-yellow,#ffcc00) 58%,var(--kz-paper,#fffdf7)) !important;
+  font-weight:700 !important;
+}
+
+/* 面板底部歌词带（手机端） */
+:host-context(html[data-theme]) .lyrics-control-box,
+:host-context(html[data-theme]) .lyrics-control-box.has-audio-visualizer{
+  background:var(--kz-paper,#fffdf7) !important;
+  border-top:3px solid var(--kz-ink,#141210) !important;
+  border-radius:0 !important;box-shadow:none !important;
+}
+:host-context(html[data-theme]) .lyrics-control-box .lyric-item{
+  color:var(--kz-ink,#141210) !important;
+  font-family:var(--kz-hand,'Comic Neue',sans-serif) !important;
+  font-size:11.5px !important;font-weight:700 !important;text-shadow:none !important;
+}
+:host-context(html[data-theme]) .lyrics-control-box:hover{height:34px !important}
+
+/* 墨线版尺寸适配 */
+@media (max-width:720px){
+  :host-context(html[data-theme]) .music-player-box{padding-bottom:34px !important}
+  :host-context(html[data-theme]) .music-player-box .song-list-control{
+    height:min(420px,calc(100dvh - 360px)) !important;
+  }
+  /* 歌词带与面板同宽，避免右侧探出 20px */
+  :host-context(html[data-theme]) .lyrics-control-box{
+    width:calc(min(280px,100vw - 54px) - 3px) !important;
+  }
+}
+@media (max-width:720px){
+  /* 歌单高度取 56 的整数倍，末行不被切半 */
+  :host-context(html[data-theme]) .music-player-box .song-list-control{
+    height:min(392px,calc(100dvh - 360px)) !important;
+  }
+}
+@media (max-width:380px){
+  :host-context(html[data-theme]) .lyrics-control-box{
+    width:calc(min(280px,100vw - 54px) - 3px) !important;
+  }
+  :host-context(html[data-theme]) .music-player-box .song-list-control{
+    height:min(336px,calc(100dvh - 330px)) !important;
+  }
+}
 </script>
 <script>
 (function(){
@@ -4226,7 +5168,7 @@ html[data-theme="dark"] .kz-sleep-menu small{color:#b98ba0}
     handleEl.hidden = true;
     handleEl.title = '展开播放器';
     handleEl.setAttribute('aria-label', '展开播放器');
-    handleEl.innerHTML = '<span class="kz-handle-cover"></span><span class="kz-handle-label">KZUAU</span><span class="kz-handle-arrow">›</span>';
+    handleEl.innerHTML = '<span class="kz-handle-cover"></span><span class="kz-handle-label">MUSIC</span><span class="kz-handle-arrow">›</span>';
     handleEl.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
     handleEl.addEventListener('click', function(e){
       e.preventDefault(); e.stopPropagation();
@@ -4694,7 +5636,7 @@ html[data-theme="dark"] .kz-sleep-menu small{color:#b98ba0}
     cv.width = Math.max(1, Math.round(w * dpr));
     cv.height = Math.max(1, Math.round(h * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    barCount = Math.max(26, Math.min(76, Math.round(w / 8.6)));
+    barCount = Math.max(26, Math.min(112, Math.round(w / 6.8)));
     bars = [];
     for(var i=0;i<barCount;i++) bars.push(0.08);
   }
@@ -4729,55 +5671,44 @@ html[data-theme="dark"] .kz-sleep-menu small{color:#b98ba0}
 
     ctx.clearRect(0, 0, w, h);
 
-    var bed = ctx.createLinearGradient(0, 0, w, 0);
-    bed.addColorStop(0, 'rgba(255,145,176,0)');
-    bed.addColorStop(.18, dark ? 'rgba(255,145,176,.16)' : 'rgba(255,145,176,.20)');
-    bed.addColorStop(.5, dark ? 'rgba(190,150,255,.18)' : 'rgba(190,150,255,.22)');
-    bed.addColorStop(.82, dark ? 'rgba(120,195,255,.14)' : 'rgba(120,195,255,.18)');
-    bed.addColorStop(1, 'rgba(120,195,255,0)');
-    ctx.fillStyle = bed;
-    ctx.fillRect(0, cy - 1, w, 2);
+    /* 基线：一根手画墨线，频谱柱站在上面 */
+    var baseY = h - 2;
+    ctx.fillStyle = dark ? 'rgba(245,237,222,.26)' : 'rgba(20,18,16,.22)';
+    ctx.fillRect(0, baseY - 1, w, 1.6);
 
-    ctx.fillStyle = dark ? 'rgba(255,190,215,.10)' : 'rgba(190,105,140,.10)';
-    ctx.fillRect(0, cy - .5, w, 1);
+    var inkRGB = dark ? '245,237,222' : '20,18,16';
+    var hot = dark ? '#ff5f5f' : '#ff3333';
+    var peak = dark ? '#ffd23f' : '#ffcc00';
 
     var beat = Math.pow(1 - ((t * 1.55) % 1), 8);
-    var bw = Math.max(2.4, Math.min(5, w / barCount * .42));
-    ctx.save();
-    ctx.shadowColor = dark ? 'rgba(255,120,175,.62)' : 'rgba(233,100,137,.42)';
-    ctx.shadowBlur = 9;
+    var bw = Math.max(2.5, Math.min(5, w / barCount * .42));
     for(var i=0;i<barCount;i++){
       var n = barCount;
       var x = (i + .5) * w / n;
       var tn = n > 1 ? i / (n - 1) : 0;
       var target;
       if(playing){
-        var wob = .5 + .5 * Math.sin(t*2.15 + i*.41) * Math.sin(t*1.08 - i*.23);
-        target = .38 + .62*Math.abs(wob) + .32*beat*Math.exp(-Math.pow((tn-.16)/.24, 2));
+        /* 三个不同空间频率的正弦叠在一起：相邻柱高低错落，像手抖画出来的电平 */
+        var wob = Math.sin(t*2.35 + i*1.72)*.52 + Math.sin(t*1.15 + i*.63)*.32 + Math.sin(t*4.4 + i*2.9)*.16;
+        var m = Math.min(1, Math.abs(wob) / .82);
+        target = .14 + .86*Math.pow(m, 1.25) + .26*beat*Math.exp(-Math.pow((tn-.16)/.24, 2));
         target += .20*Math.abs(Math.sin(t*3.8 - i*.53))*Math.exp(-Math.pow((tn-.72)/.3, 2));
       }else{
-        target = .26 + .12*Math.abs(Math.sin(t*.62 + i*.19)) + .06*Math.abs(Math.sin(t*.27 - i*.11));
+        target = .10 + .48*Math.abs(Math.sin(t*.85 + i*.55)) + .16*Math.abs(Math.sin(t*.31 - i*.23));
       }
       target = Math.min(1, Math.max(.02, target));
       bars[i] += (target - bars[i]) * .18;
       var v = bars[i];
-      var bh = Math.max(4, Math.min(h - 4, 4 + v * (h - 8)));
-      var hue = 338 - 76 * tn;
-      var alpha = (dark ? .72 : .70) + v * .28;
-      var style = 'hsla(' + hue.toFixed(0) + ',86%,' + (dark ? '64%' : '56%') + ',' + alpha.toFixed(2) + ')';
-      ctx.fillStyle = style;
-      roundBar(x - bw/2, cy - bh/2, bw, bh, bw/2);
+      var bh = Math.max(3, Math.min(h - 3, 3 + v * (h - 6)));
+      /* 墨条为主，峰值处切到红 / 黄，像漫画里的强调线 */
+      ctx.fillStyle = v > .92 ? peak : (v > .8 ? hot : 'rgba(' + inkRGB + ',' + (dark ? .9 : .88) + ')');
+      ctx.fillRect(Math.round(x - bw/2), baseY - bh, bw, bh);
     }
-    ctx.restore();
 
     if(state.progress > 0 && state.progress < 100){
       var px = w * state.progress / 100;
-      var pg = ctx.createLinearGradient(px, 0, px, h);
-      pg.addColorStop(0, 'rgba(255,255,255,0)');
-      pg.addColorStop(.5, dark ? 'rgba(255,255,255,.30)' : 'rgba(255,255,255,.55)');
-      pg.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = pg;
-      ctx.fillRect(px - .5, 0, 1, h);
+      ctx.fillStyle = dark ? 'rgba(255,210,63,.75)' : 'rgba(255,51,51,.62)';
+      ctx.fillRect(px - .75, 3, 1.5, h - 6);
     }
   }
 
